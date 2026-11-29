@@ -162,8 +162,11 @@ Khi đụng tới các phần này, lưu ý chúng **chưa hoàn thiện**:
 
 - **Formspree chưa cấu hình:** `NotifyPopup.astro` còn `FORMSPREE_ID = 'YOUR_FORMSPREE_ID'`.
   Cần thay bằng form ID thật để nhận đăng ký waitlist (xem README).
-- **Google Tag Manager / Meta Pixel chưa bật:** trong `BaseLayout.astro` còn
-  `GTM-XXXXXXX` (đang comment). Cần ID thật trước khi chạy ads/tracking.
+- **Meta Pixel ĐÃ BẬT (11/2026):** ID `27362455536766974` trong `BaseLayout.astro` —
+  PageView mọi trang, `Contact` khi bấm link WhatsApp, `Lead` khi form /contact gửi
+  thành công. GTM vẫn chưa dùng (`GTM-XXXXXXX` đang comment).
+- **Bảo mật:** `api/submit-contact.js` đang hardcode Lark App Secret trong repo public →
+  cần đổi secret và chuyển sang biến môi trường Vercel.
 - **`src/pages/index.astro` đang có thay đổi chưa commit** (tại thời điểm viết file này).
 
 ---

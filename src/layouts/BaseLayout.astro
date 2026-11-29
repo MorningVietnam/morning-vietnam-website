@@ -86,7 +86,27 @@ const alternates = getAlternates(Astro.url.pathname);
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
   End Google Tag Manager -->
 
-  <!-- Meta Pixel placeholder — add your Pixel ID in GTM -->
+  <!-- ═══ Meta Pixel (ID 27362455536766974 — tài khoản "Morning Vietnam ads") ═══
+       - PageView: tự bắn ở mọi trang.
+       - Contact: bắn khi khách bấm bất kỳ link WhatsApp (wa.me) nào trên site.
+       - Lead: bắn ở contact.astro khi form gửi thành công (xem phần submit). -->
+  <script is:inline>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '27362455536766974');
+    fbq('track', 'PageView');
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me"]') : null;
+      if (a && window.fbq) {
+        fbq('track', 'Contact', { content_name: document.title, content_category: 'whatsapp' });
+      }
+    }, true);
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt=""
+    src="https://www.facebook.com/tr?id=27362455536766974&ev=PageView&noscript=1" /></noscript>
 
   <title>{pageTitle}</title>
   <meta name="description" content={description} />

@@ -133,6 +133,11 @@ const faqItems = [
             </div>
           </div>
 
+          <div class="field">
+            <label for="cf-whatsapp">WhatsApp number <span class="field-hint">(recommended — fastest way to get your itinerary &amp; quote)</span></label>
+            <input type="tel" id="cf-whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="+33 6 12 34 56 78" />
+          </div>
+
           <div class="field-row">
             <div class="field">
               <label for="cf-date">Preferred travel date</label>
@@ -186,8 +191,8 @@ const faqItems = [
         <!-- Success state -->
         <div class="form-success" id="form-success" style="display:none">
           <div class="form-success__icon">✅</div>
-          <h3>Message sent!</h3>
-          <p>We'll get back to you within 24 hours. Check your inbox — we'll reply from <strong>good@morningvietnam.co</strong></p>
+          <h3>Thank you — we've got your request!</h3>
+          <p id="form-success-text">One of our travel specialists will take care of you personally. You'll receive a detailed itinerary and quote via <strong>WhatsApp</strong> within the next few hours.</p>
           <a href="/tours" class="c-button c-button--teal form-success__cta">Browse tours while you wait →</a>
         </div>
 
@@ -444,6 +449,8 @@ const faqItems = [
     padding-block: 16px;
     margin-top: 8px;
   }
+
+  .field-hint { font-weight: 400; font-size: var(--text-sm); color: var(--color-text-muted); }
 
   /* Form success state */
   .form-success {
@@ -930,6 +937,16 @@ const faqItems = [
       body: JSON.stringify(body),
     });
     if (!res.ok) throw new Error('Server error');
+    // Meta Pixel: ghi nhận 1 Lead khi form gửi thành công (để Meta tối ưu ads theo người điền form)
+    const w = window as any;
+    if (typeof w.fbq === 'function') {
+      w.fbq('track', 'Lead', { content_name: body['tour'] || 'contact-form', content_category: 'contact-form' });
+    }
+    // Khách không để lại WhatsApp → báo sẽ trả lời qua email thay vì WhatsApp
+    if (!body['whatsapp']) {
+      const st = document.getElementById('form-success-text');
+      if (st) st.innerHTML = "One of our travel specialists will take care of you personally. You'll receive a detailed itinerary and quote by <strong>email</strong> (from good@morningvietnam.co) within the next few hours.";
+    }
     form.style.display = 'none';
     success.style.display = 'block';
     success.scrollIntoView({ behavior: 'smooth', block: 'center' });

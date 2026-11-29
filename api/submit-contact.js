@@ -28,8 +28,14 @@ export default async function handler(req, res) {
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
     const fields = {};
+    // kind: 'contact' (mặc định, form /contact) | 'newsletter' (footer) | 'notify' (popup tour coming-soon)
+    const kind = body.kind || 'contact';
     if (body.name)      fields['Tên KH'] = body.name;
-    if (body.email)     fields['Contact KH'] = body.email;
+    // Contact KH = email, kèm WhatsApp nếu khách để lại (để Sales liên hệ nhanh)
+    const contactParts = [];
+    if (body.email)     contactParts.push(body.email);
+    if (body.whatsapp)  contactParts.push(`WhatsApp: ${body.whatsapp}`);
+    if (contactParts.length) fields['Contact KH'] = contactParts.join(' | ');
     if (body.date) {
       const ms = new Date(body.date).getTime();
       if (!isNaN(ms)) fields['Ngày tour dự kiến'] = ms;
@@ -44,7 +50,15 @@ export default async function handler(req, res) {
     if (body.duration)  fields['Duration'] = body.duration;
     if (body.pickup)    fields['Đi từ đâu'] = body.pickup;
     if (body.vehicle)   fields['Phương tiện'] = body.vehicle;
-    fields['Trạng thái'] = 'New';
+    if (kind === 'newsletter' || kind === 'notify') {
+      // Không phải lead hỏi tour → không gắn trạng thái 'New' để Sales không phải chăm sóc như lead nóng
+      if (!fields['Tên KH']) fields['Tên KH'] = kind === 'newsletter' ? 'Newsletter subscriber' : 'Waitlist';
+      const tag = kind === 'newsletter' ? '[NEWSLETTER] Đăng ký nhận bản tin' : `[WAITLIST] Muốn được báo khi mở tour: ${body.tour || '(không rõ tour)'}`;
+      fields['Yêu cầu chi tiết của khách'] = tag;
+      delete fields['Tour interest'];
+    } else {
+      fields['Trạng thái'] = 'New';
+    }
     fields['Ngày nhận lead'] = Date.now();
     const token = await getToken();
     const larkRes = await fetch(`${LARK_API}/open-apis/bitable/v1/apps/${BASE_ID}/tables/${TABLE_ID}/records`, {

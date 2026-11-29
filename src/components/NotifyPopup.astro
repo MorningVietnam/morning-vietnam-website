@@ -1,7 +1,6 @@
 ---
 // Notify-me popup for Coming Soon tours
-// Submits to Formspree endpoint (replace FORM_ID below)
-const FORMSPREE_ID = 'YOUR_FORMSPREE_ID'; // TODO: replace with real Formspree form ID
+// Gửi về Lark qua /api/submit-contact (kind: 'notify') — miễn phí, thay cho Formspree
 ---
 
 <div class="b-popup" id="notify-popup" role="dialog" aria-modal="true" aria-labelledby="notify-popup-title">
@@ -11,10 +10,9 @@ const FORMSPREE_ID = 'YOUR_FORMSPREE_ID'; // TODO: replace with real Formspree f
     <p class="notify-popup__sub">Drop your email/whatsapp number — we'll tell you the day this tour goes live. No spam, no marketing fluff.</p>
     <form
       class="notify-popup__form"
-      action={`https://formspree.io/f/${FORMSPREE_ID}`}
+      action="/api/submit-contact"
       method="POST"
     >
-      <input type="hidden" name="_subject" value="Morning Vietnam — New tour notification signup" />
       <input type="hidden" name="tour" id="notify-popup-tour-input" value="" />
       <div class="notify-popup__field">
         <label for="notify-email" class="sr-only">Email</label>
@@ -138,7 +136,7 @@ const FORMSPREE_ID = 'YOUR_FORMSPREE_ID'; // TODO: replace with real Formspree f
     });
   });
 
-  // Handle form submission via AJAX — prevents page redirect on Formspree response
+  // Handle form submission via AJAX — gửi JSON về /api/submit-contact
   const form = document.querySelector('.notify-popup__form') as HTMLFormElement | null;
   const successMsg = document.querySelector('.notify-popup__success') as HTMLElement | null;
   const errorMsg = document.querySelector('.notify-popup__error') as HTMLElement | null;
@@ -149,10 +147,20 @@ const FORMSPREE_ID = 'YOUR_FORMSPREE_ID'; // TODO: replace with real Formspree f
     errorMsg?.setAttribute('hidden', '');
 
     try {
-      const res = await fetch(form.action, {
+      const fd = new FormData(form);
+      const contact = (fd.get('email') || '').toString().trim();
+      // Ô này nhận email HOẶC số WhatsApp → tách đúng trường
+      const isEmail = contact.includes('@');
+      const res = await fetch('/api/submit-contact', {
         method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'notify',
+          name: (fd.get('name') || '').toString(),
+          tour: (fd.get('tour') || '').toString(),
+          email: isEmail ? contact : '',
+          whatsapp: isEmail ? '' : contact,
+        }),
       });
       if (res.ok) {
         form.reset();

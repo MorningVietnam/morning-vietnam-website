@@ -3,7 +3,6 @@ import { getLangFromPath, navPath, type Lang } from '../i18n/config';
 import { useTranslations } from '../i18n/ui';
 
 const year = new Date().getFullYear();
-const FORMSPREE_ID = 'YOUR_FORMSPREE_ID'; // TODO: same form ID as NotifyPopup, or create separate "newsletter" form
 
 // Ngôn ngữ hiện tại + hàm dịch (xem src/i18n/ui.ts để sửa chữ)
 const lang: Lang = getLangFromPath(Astro.url.pathname);
@@ -25,10 +24,9 @@ const l = (p: string) => navPath(p, lang);
         <p class="site-footer2__sub">{t('footer.sub')}</p>
         <form
           class="site-footer2__form"
-          action={`https://formspree.io/f/${FORMSPREE_ID}`}
+          action="/api/submit-contact"
           method="POST"
         >
-          <input type="hidden" name="_subject" value="Morning Vietnam — Newsletter signup" />
           <label for="footer-email" class="sr-only">{t('footer.emailLabel')}</label>
           <input
             type="email"
@@ -115,10 +113,12 @@ const l = (p: string) => navPath(p, lang);
   ff?.addEventListener('submit', async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch(ff.action, {
+      // Gửi về Lark qua API riêng của site (miễn phí, thay cho Formspree)
+      const email = (new FormData(ff).get('email') || '').toString();
+      const res = await fetch('/api/submit-contact', {
         method: 'POST',
-        body: new FormData(ff),
-        headers: { Accept: 'application/json' }
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind: 'newsletter', email }),
       });
       if (res.ok) {
         ff.style.display = 'none';

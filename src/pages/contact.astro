@@ -930,6 +930,11 @@ const faqItems = [
       body: JSON.stringify(body),
     });
     if (!res.ok) throw new Error('Server error');
+    // Meta Pixel: ghi nhận 1 Lead khi form gửi thành công (để Meta tối ưu ads theo người điền form)
+    const w = window as any;
+    if (typeof w.fbq === 'function') {
+      w.fbq('track', 'Lead', { content_name: body['tour'] || 'contact-form', content_category: 'contact-form' });
+    }
     form.style.display = 'none';
     success.style.display = 'block';
     success.scrollIntoView({ behavior: 'smooth', block: 'center' });

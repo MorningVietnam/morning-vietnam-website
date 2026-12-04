@@ -51,23 +51,7 @@ const tourOptionMapJSON = JSON.stringify(tourOptionMap);
 
 const tourOptions = [
   "Not sure yet — help me choose",
-  "Ho Chi Minh: A Life",
-  "Sa Pa · Lai Châu",
-  "Sa Pa Trekking Classic",
-  "Sa Pa · Nậm Cang",
-  "Into Nậm Lúc Waterfall",
-  "Unlock Lai Châu",
-  "Unlock Mai Châu",
-  "Mai – Mộc in 1 Trip",
-  "Mũi Đôi — First Sunrise Trek & Camp",
-  "Lai Châu Loop",
-  "Fansipan 3D2N",
-  "Fansipan - Trekking",
-  "Ninh Bình In A New Way",
-  "Cát Bà: Not Just About Sea",
-  "Central Vietnam",
-  "Central Highlands",
-  "Mekong Delta",
+  ...tours.map(t => t.name),
   "Private / custom tour",
 ];
 

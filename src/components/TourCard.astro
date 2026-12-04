@@ -7,6 +7,7 @@ interface Tour {
   duration: string[];
   price: string;
   priceUSD?: number | null;
+  hidePrice?: boolean;
   tagline: string;
   groupSize?: string;
   languages?: string[];
@@ -88,7 +89,7 @@ const regionLabel: Record<string, string> = {
           </div>
         )}
         <div class="tour-card__footer">
-          {tour.priceUSD && <span class="tour-card__price">From ${tour.priceUSD}</span>}
+          {tour.priceUSD && !tour.hidePrice && <span class="tour-card__price">From ${tour.priceUSD}</span>}
           <span class="tour-card__cta">View tour →</span>
         </div>
       </div>

@@ -133,6 +133,7 @@ export interface Tour {
   journeyParts?:     JourneyPart[];  // multi-activity tours: when set, the elevation chart is replaced by a day-by-day journey overview (uses each itinerary day's `route` + `modes` + `accommodation`), grouped into these parts
   variants?:         { slug: string; label: string }[];  // sibling tour pages shown as a "choose your version" switcher on the hero (each pill links to that tour's own page; the current page is highlighted)
   hideSeasonality?:  boolean;  // true = hide the "By season" (When to go) section on the tour page
+  hidePrice?:        boolean;  // true = hide all price displays (hero, sticky bar, CTA bottom, tour card)
   privateRoute?:     boolean;  // true = deliberately don't publish the exact route: hides the "Route map" section AND the elevation chart, and suppresses their "pending" placeholders. Use together with tripGrading (which would otherwise show a "Route map pending" box when gpxFile is missing).
 }
 
@@ -5412,6 +5413,7 @@ export const tours: Tour[] = [
     price:       "From $201",
     priceUSD:    222,
     priceVND:    5800000,
+    hidePrice:   true,
     tagline:     "Four days from Hanoi to Vietnam's fourth-highest peak (Bạch Mộc Lương Tử, 3,046m) — Giáy villages near Sa Pa, two nights at the Núi Muối hut, and a Dao herbal bath to finish.",
     description: "Ky Quan San — known to trekkers as Bạch Mộc Lương Tử — is 3,046m on the Lào Cai–Lai Châu border and the fourth-highest peak in Vietnam. This four-day version starts easy: a premium sleeper bus from Hanoi to Sa Pa, and an afternoon walk through the villages of Y Linh Hồ, Lao Chải and Tả Van to meet Giáy culture. Day 2 is the climb from the Ky Quan San trailhead (1,136m), through cardamom and bamboo forest, to the Núi Muối hut at around 2,100m for sunset and a hot dinner. Day 3 is the summit: moss forest, bamboo forest and the exposed dinosaur-spine ridges up to the 3,046m marker, then back to the hut for a second night. Day 4 descends the same trail, finishing in Sa Pa with a traditional Dao herbal bath before the night bus home.",
     highlights: [
@@ -5619,6 +5621,7 @@ export const tours: Tour[] = [
     price:       "From $132",
     priceUSD:    161,
     priceVND:    4200000,
+    hidePrice:   true,
     tagline:     "Three days from Sa Pa to Vietnam's fourth-highest peak (Bạch Mộc Lương Tử, 3,046m) — two nights at the Núi Muối hut and a Dao herbal bath on the way home.",
     description: "The trekking-only version of Ky Quan San, for travellers already in Sa Pa. Known to trekkers as Bạch Mộc Lương Tử, the 3,046m peak on the Lào Cai–Lai Châu border is the fourth-highest in Vietnam. Day 1 climbs from the Ky Quan San trailhead (1,136m) through cardamom and bamboo forest to the Núi Muối hut at around 2,100m for sunset and a hot dinner. Day 2 is the summit: moss forest, bamboo forest and the exposed dinosaur-spine ridges up to the 3,046m marker, then back to the hut. Day 3 descends the same trail to Sa Pa, with a Dao herbal bath and dinner before an optional night bus to Hanoi (not included).",
     highlights: [

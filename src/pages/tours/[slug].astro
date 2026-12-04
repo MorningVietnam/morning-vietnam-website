@@ -320,7 +320,7 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
             </div>
 
             <!-- Dynamic price -->
-            {tour.durationOptions[0].price != null && (
+            {tour.durationOptions[0].price != null && !(tour as any).hidePrice && (
               <div class="td-product__price" id="td-price-display">
                 <span class="td-product__price-row">
                   <span id="td-price-amount">${tour.durationOptions[0].price}</span>
@@ -434,6 +434,7 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
           </>
         ) : (
           <>
+            {!(tour as any).hidePrice && (
             <div class="td-product__price">
               <span class="td-product__price-row">
                 <span>{tour.priceUSD ? `$${tour.priceUSD}` : 'TBA'}</span>
@@ -446,6 +447,7 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
               </span>
               <span class="td-product__price-unit">/person</span>
             </div>
+            )}
             {upcomingDates && upcomingDates.length > 0 ? (
               <div class="td-upcoming" data-dates-wrap>
                 <p class="td-upcoming__label">Next departures</p>
@@ -1572,7 +1574,7 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
   </section>
 
   <!-- ═══ S-cta-bottom · inline CTA before FAQ ════════════════════ -->
-  {!tour.comingSoon && ctaPrice && (
+  {!tour.comingSoon && ctaPrice && !(tour as any).hidePrice && (
     <section class="td-cta-bottom">
       <div class="td-cta-bottom__inner">
         <div class="td-cta-bottom__text">
@@ -1643,7 +1645,7 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
   <NotifyPopup />
 
   <!-- ═══ Sticky bottom bar ════════════════════════════════════════ -->
-  {!tour.comingSoon && ctaPrice && (
+  {!tour.comingSoon && ctaPrice && !(tour as any).hidePrice && (
     <div class="td-sticky-bar" id="td-sticky-bar" aria-hidden="true">
       <div class="td-sticky-bar__inner">
         <div class="td-sticky-bar__info">

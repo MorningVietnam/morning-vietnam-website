@@ -123,7 +123,7 @@ function fmtDate(iso: string) {
                   )}
 
                   <div class="hub-card__footer">
-                    {lowestPriceUSD(tour) != null && (
+                    {lowestPriceUSD(tour) != null && !(tour as any).hidePrice && (
                       <span class="hub-card__price">From ${lowestPriceUSD(tour)}</span>
                     )}
                     <span class="hub-card__cta">View tour →</span>

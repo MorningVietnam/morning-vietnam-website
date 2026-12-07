@@ -81,8 +81,36 @@ const alternates = getAlternates(Astro.url.pathname);
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- TODO: Replace GTM-XXXXXXX with real ID before going live -->
-  <!-- Google Tag Manager (commented out until real ID is set)
+  <!-- ═══ Google Analytics 4 (Measurement ID G-ZG111JSCT8 — luồng "Landing Page") ═══
+       Gắn trực tiếp gtag.js, KHÔNG qua GTM (GTM chưa có container thật).
+       Sự kiện gửi lên GA4:
+       - page_view: tự động mọi trang (+ Enhanced measurement bật trong GA4: scroll, outbound click…).
+       - click_whatsapp: khách bấm bất kỳ link wa.me nào → đánh dấu Key event trong GA4.
+       - click_email: khách bấm link mailto.
+       - generate_lead: form /contact (method=contact_form) hoặc popup "Notify me" (method=notify_popup)
+         gửi thành công → Key event chính.
+       Lọc traffic nội bộ: team mở site 1 lần với ?mvn_internal=1 trên mỗi trình duyệt/thiết bị
+       → từ đó lượt xem của máy đó gắn traffic_type=internal và bị bộ lọc "Internal Traffic" của GA4 loại.
+       Bỏ đánh dấu: mở ?mvn_internal=0. -->
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-ZG111JSCT8"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var internal = false;
+      try {
+        var flag = new URLSearchParams(location.search).get('mvn_internal');
+        if (flag === '1') localStorage.setItem('mvn_internal', '1');
+        if (flag === '0') localStorage.removeItem('mvn_internal');
+        internal = localStorage.getItem('mvn_internal') === '1';
+      } catch (e) {}
+      gtag('js', new Date());
+      gtag('config', 'G-ZG111JSCT8', internal ? { traffic_type: 'internal' } : {});
+    })();
+  </script>
+
+  <!-- Google Tag Manager — CHƯA DÙNG (chưa có container thật, GA4 đã gắn trực tiếp ở trên).
+       Nếu sau này cần GTM: tạo container, thay GTM-XXXXXXX, và GỠ gtag ở trên để tránh đếm đôi.
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
   End Google Tag Manager -->
 
@@ -99,9 +127,14 @@ const alternates = getAlternates(Astro.url.pathname);
     fbq('init', '27362455536766974');
     fbq('track', 'PageView');
     document.addEventListener('click', function (ev) {
-      var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me"]') : null;
-      if (a && window.fbq) {
-        fbq('track', 'Contact', { content_name: document.title, content_category: 'whatsapp' });
+      var link = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!link) return;
+      var href = link.getAttribute('href') || '';
+      if (href.indexOf('wa.me') !== -1) {
+        if (window.fbq) fbq('track', 'Contact', { content_name: document.title, content_category: 'whatsapp' });
+        if (window.gtag) gtag('event', 'click_whatsapp', { page_title: document.title, page_path: location.pathname });
+      } else if (href.indexOf('mailto:') === 0) {
+        if (window.gtag) gtag('event', 'click_email', { page_title: document.title, page_path: location.pathname });
       }
     }, true);
   </script>

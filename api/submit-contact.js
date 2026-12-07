@@ -1,5 +1,7 @@
-const APP_ID = 'cli_aab49c889bf85e17';
-const APP_SECRET = 'WQ1WxnTll984gpZEuYlKbd1jCHpFgjXV';
+// Thông tin đăng nhập Lark lấy từ biến môi trường Vercel (Settings → Environment Variables).
+// KHÔNG ghi secret thẳng vào code: repo này public trên GitHub.
+const APP_ID = process.env.LARK_APP_ID;
+const APP_SECRET = process.env.LARK_APP_SECRET;
 const BASE_ID = 'OdUNbYniEa7qZFsHZAzjO1mLphb';
 const TABLE_ID = 'tbl7EWLIrF0AFX1m';
 const LARK_API = 'https://open.larksuite.com';
@@ -11,6 +13,9 @@ const CORS = {
 };
 
 async function getToken() {
+  if (!APP_ID || !APP_SECRET) {
+    throw new Error('Thiếu LARK_APP_ID hoặc LARK_APP_SECRET trong Environment Variables của Vercel');
+  }
   const res = await fetch(`${LARK_API}/open-apis/auth/v3/tenant_access_token/internal`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

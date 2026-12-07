@@ -473,7 +473,6 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
                 >
                   I'm in →
                 </a>
-                <p class="td-product__cta-note">No payment now. We hold your spot, you pay 14 days before. Free cancellation.</p>
               </div>
             ) : (
               <div class="td-product__cta">
@@ -516,8 +515,6 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
         <>
           <span class="b-marquee__item">All meals included<span class="b-marquee__sep">✦</span></span>
           <span class="b-marquee__item">Licensed int'l operator<span class="b-marquee__sep">✦</span></span>
-          <span class="b-marquee__item">No payment upfront<span class="b-marquee__sep">✦</span></span>
-          <span class="b-marquee__item">Free cancellation<span class="b-marquee__sep">✦</span></span>
           <span class="b-marquee__item">Unlock Challenge included<span class="b-marquee__sep">✦</span></span>
         </>
       ))}
@@ -1435,7 +1432,7 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
         <div class="td-departures__left">
           <p class="section-label">Upcoming Departures</p>
           <h2 class="td-departures__heading">Next dates you can join.</h2>
-          <p class="td-departures__sub">Spots fill fast — reserve now, pay 14 days before. Free cancellation up to 7 days out.</p>
+          <p class="td-departures__sub">Spots fill fast — reserve yours early.</p>
           <a href="/contact" class="td-departures__cta">Reserve a spot →</a>
         </div>
         <div class="td-departures__list">
@@ -1585,7 +1582,6 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
             {ctaPriceVND && <span class="td-cta-bottom__vnd"> / {ctaPriceVND.toLocaleString('vi-VN')} VND</span>}
             <span class="td-cta-bottom__unit"> /person</span>
           </p>
-          <p class="td-cta-bottom__note">No payment now — reserve your spot, pay 14 days before. Free cancellation.</p>
         </div>
         <div class="td-cta-bottom__actions">
           <a href={ctaContactLink} class="c-button c-button--primary">
@@ -1900,6 +1896,7 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
   .td-product__book       { align-self: flex-start; padding: 16px 32px; font-size: 15px; }
 
   .td-product__cta-note   { font-size: 12px; opacity: 0.55; color: var(--color-nordic); line-height: 1.5; }
+  .td-product__cta-note:empty { display: none; }
 
   /* ── Duration show/hide ─────────────────────────── */
   /* Dùng :global() để bypass Astro scoped CSS */

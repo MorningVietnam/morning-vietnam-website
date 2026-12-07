@@ -22,7 +22,7 @@ import { navPath } from '../../i18n/config';
 // là link ở đây tự chuyển sang bản Việt — không phải sửa file này.
 const l = (p: string) => navPath(p, 'vi');
 
-// 4 trụ định vị — dịch từ bản tiếng Anh, giữ nguyên ý
+// 3 trụ định vị — dịch từ bản tiếng Anh, giữ nguyên ý
 const pillars = [
   {
     icon: 'ti-users-group',
@@ -38,11 +38,6 @@ const pillars = [
     icon: 'ti-key',
     title: 'Unlock Challenge',
     desc: 'Format riêng của Morning Vietnam: những thử thách nhỏ đặt đúng vào khoảnh khắc văn hoá. Bạn không xem — bạn làm.',
-  },
-  {
-    icon: 'ti-shield-check',
-    title: 'Không đặt cọc trước',
-    desc: 'Giữ chỗ trước, thanh toán sau. Huỷ miễn phí đến 14 ngày trước ngày khởi hành.',
   },
 ];
 ---
@@ -96,8 +91,8 @@ const pillars = [
     <div class="wrapper vi-cta__inner">
       <h2 class="vi-cta__heading">Chưa biết bắt đầu từ đâu?</h2>
       <p class="vi-cta__sub">
-        Nhắn cho chúng tôi vài dòng về kiểu chuyến đi bạn muốn. Không form dài,
-        không đặt cọc — chỉ là một cuộc trò chuyện.
+        Nhắn cho chúng tôi vài dòng về kiểu chuyến đi bạn muốn. Không form dài
+        — chỉ là một cuộc trò chuyện.
       </p>
       <a href={l('/contact')} class="c-button c-button--primary">Liên hệ ngay</a>
     </div>

@@ -107,12 +107,12 @@ trong `global.css`.
 ## 5. Brand voice & định vị (giữ nhất quán mọi nội dung EN)
 
 - **Tagline:** *"Vietnam deeper. Horizons wider."*
-- **4 trụ định vị:**
+- **3 trụ định vị:**
   - Small group — **tối đa 8 người**, không gộp nhóm.
   - **Local hosts, không phải "tour guides"** — ngôn ngữ phải phản ánh điều này.
   - **"Unlock challenge"** — format signature, team challenge tại các khoảnh khắc
     văn hoá. Đây là điểm khác biệt cốt lõi, luôn nhấn.
-  - **No payment upfront** — giữ chỗ trước, trả sau, huỷ free đến 14 ngày trước.
+  - (Đã bỏ trụ "No payment upfront". **Không quảng cáo** "no payment upfront", "pay later", "free cancellation" ở bất kỳ đâu. Chính sách thanh toán/hủy = theo trang `/terms-and-conditions`.)
 - **Tone:** ấm, phiêu lưu, thật, "from strangers to family". Tránh giọng tour
   công nghiệp / brochure sáo rỗng.
 - **Ngôn ngữ website:** tiếng Anh (chính), có nhắc EN / FR / DE.

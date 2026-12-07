@@ -25,7 +25,7 @@ trang ở `src/pages/`; khối tái dùng ở `src/components/`; khung chung ở
 
 **Brand voice (giữ nhất quán nội dung EN):** tagline "Vietnam deeper. Horizons
 wider." Định vị: nhóm tối đa 8 người; "local hosts" chứ không phải "tour guides";
-signature "Unlock challenge" (luôn nhấn); no payment upfront. Tone ấm, thật, phiêu
+signature "Unlock challenge" (luôn nhấn). Tone ấm, thật, phiêu
 lưu — "from strangers to family". Tránh giọng tour công nghiệp.
 
 **Còn dang dở:** Formspree (NotifyPopup) và Google Tag Manager (BaseLayout) chưa

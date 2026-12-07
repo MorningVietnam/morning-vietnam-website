@@ -926,6 +926,10 @@ const faqItems = [
     if (typeof w.fbq === 'function') {
       w.fbq('track', 'Lead', { content_name: body['tour'] || 'contact-form', content_category: 'contact-form' });
     }
+    // GA4: Key event chính "generate_lead" (đánh dấu Key event trong GA4 Admin → Sự kiện)
+    if (typeof w.gtag === 'function') {
+      w.gtag('event', 'generate_lead', { method: 'contact_form', tour: body['tour'] || '' });
+    }
     // Khách không để lại WhatsApp → báo sẽ trả lời qua email thay vì WhatsApp
     if (!body['whatsapp']) {
       const st = document.getElementById('form-success-text');

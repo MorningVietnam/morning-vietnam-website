@@ -163,6 +163,11 @@
         }),
       });
       if (res.ok) {
+        // GA4: đăng ký "Notify me" cho tour coming-soon → tính là lead (method khác contact form)
+        const w = window as any;
+        if (typeof w.gtag === 'function') {
+          w.gtag('event', 'generate_lead', { method: 'notify_popup', tour: (fd.get('tour') || '').toString() });
+        }
         form.reset();
         successMsg?.removeAttribute('hidden');
       } else {

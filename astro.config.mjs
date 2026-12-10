@@ -21,7 +21,11 @@ export default defineConfig({
   },
 
   integrations: [
-    mdx(),
+    // gfm: true BẮT BUỘC — từ Astro 6.4, `markdown.gfm` không còn giá trị mặc định,
+    // còn @astrojs/mdx 5.0.x lại đọc đúng giá trị đó → GFM bị tắt ngầm và mọi
+    // bảng markdown (| a | b |) trong blog hiện thành chữ thô. Khai báo rõ ở đây
+    // để bảng luôn render, kể cả khi nâng cấp Astro/MDX lần sau.
+    mdx({ gfm: true }),
     sitemap({
       // Khai báo ngôn ngữ để sitemap tự sinh thẻ hreflang cho Google —
       // đây là thứ giúp Google hiểu /tours và /vi/tours là cùng 1 trang.

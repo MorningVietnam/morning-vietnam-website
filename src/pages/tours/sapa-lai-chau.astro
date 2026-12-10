@@ -115,10 +115,10 @@ const CARD_BGTYPES = ['c1', 'c2', 'c3', 'c4', 'c5'] as const;
                   )}
 
                   <div class="hub-card__footer">
-                    {tour.price
+                    {!(tour as any).hidePrice && (tour.price
                       ? <span class="hub-card__price">{tour.price}</span>
                       : <span class="hub-card__price hub-card__price--tbd">Price on request</span>
-                    }
+                    )}
                     <span class="hub-card__cta">View tour →</span>
                   </div>
                 </div>
@@ -586,6 +586,7 @@ const CARD_BGTYPES = ['c1', 'c2', 'c3', 'c4', 'c5'] as const;
 .hub-card__price--tbd { font-size: 12px; opacity: 0.6; font-weight: 500; }
 
 .hub-card__cta {
+  margin-left: auto;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;

@@ -123,6 +123,11 @@ export interface Tour {
   subtitle?:         string;     // Secondary line shown under h1 on hero, smaller font
   priceNote?:        string;     // Small note shown below price block on hero
 
+  // SEO / GEO (optional — nếu bỏ trống, trang dùng name + tagline như cũ)
+  seoTitle?:         string;     // <title> riêng cho Google, ≤60 ký tự, KHÔNG kèm "| Morning Vietnam"
+  seoDescription?:   string;     // meta description riêng, 140–160 ký tự
+  relatedGuides?:    { href: string; title: string; desc?: string }[];  // link sang bài Journal liên quan, hiện cạnh FAQ
+
   // Trekking-specific modules (optional — page renders these only when present)
   tripGrading?:      TripGrading;
   safetyInfo?:       SafetyInfo;
@@ -214,6 +219,12 @@ const DEFAULT_UNLOCK_CHALLENGE = {
 // GPS spot-checks: trailhead 1,136m · hut 2,192m (stated ~2,100m — text uses Thế Anh's
 // figure) · summit 3,040m (official 3,046m — text/marker use the official figure).
 const KQS_COMMON: Partial<Tour> = {
+  subtitle: "Bạch Mộc Lương Tử · 3,046m · Vietnam's fourth-highest peak",
+  relatedGuides: [
+    { href: "/blog/ky-quan-san-trek-guide", title: "Ky Quan San (Bach Moc Luong Tu) Trek: The Complete Guide", desc: "Day-by-day distances, GPS points, estimated summit temperatures by month, and what foreign trekkers need." },
+    { href: "/blog/trekking-northwest-vietnam-highest-peaks", title: "Trekking Vietnam's Highest Peaks: a First-Timer's Guide", desc: "How Ky Quan San compares with Fansipan, Putaleng and the other 3,000m peaks." },
+    { href: "/blog/best-time-to-trek-northern-vietnam-rainy-season", title: "Best Time to Trek Northern Vietnam", desc: "The best months, and the rainfall thresholds we use to call a trek off." },
+  ],
   gpxFile: "/tours/ky-quan-san/ky-quan-san-route.gpx",
   routeDays: [
     { label: "Day 1 — trailhead to Núi Muối hut", color: "#ea6739" },
@@ -306,7 +317,11 @@ const KQS_COMMON: Partial<Tour> = {
 
 const KQS_FAQS: FAQ[] = [
   { q: "Is Ky Quan San the same as Bạch Mộc Lương Tử?", a: "Yes. Ky Quan San is the local name of the mountain (French maps wrote it Ky Kouân Chan). Bạch Mộc Lương Tử is the name the trekking community gave it from around 2013, and it stuck. Same 3,046m peak, fourth-highest in Vietnam." },
+  { q: "Can foreigners climb Ky Quan San?", a: "Yes. Ky Quan San is in a border area, so every foreign trekker must carry their original passport on the trek. Morning Vietnam registers the group with the local authorities before you set off — you don't need to arrange any paperwork yourself." },
+  { q: "How long is the Ky Quan San trek?", a: "About 28km over three trekking days, out and back on the same trail, with around 2,400m of total climbing. Day one is ~9km and 1,100m up to the Núi Muối hut, the summit day is ~10km with about 1,250m of ascent, and the last day is ~9km down." },
   { q: "How fit do I need to be?", a: "High fitness required. The trek is about 28km over three days, climbing from 1,136m to 3,046m, with a 6–7 hour walking day to the hut and a long summit day on steep, rocky and exposed ridgelines. No technical climbing, but this is serious mountain trekking. Gym-only fitness is not enough — regular hikers and runners will manage." },
+  { q: "When do you run Ky Quan San treks?", a: "Our Ky Quan San departures run from October to April, the drier half of the year. October and November give the best odds of clear cloud-sea mornings, December and January are the coldest, and early spring brings rhododendron to the forest." },
+  { q: "How cold is it at the top?", a: "Cold. Using long-term data from the Sa Pa weather station and a standard lapse rate, we estimate average night-time lows of about −3°C on the summit and 3–4°C at the Núi Muối hut in December and January. Frost and ice are possible in the coldest weeks, and wind on the exposed ridges makes it feel colder." },
   { q: "What is the hut at Núi Muối like?", a: "A basic mountain hut at around 2,100m, where you sleep two nights. The hut stay is included in the price. Hot water is available to buy for yourself. It is cold at night, so bring warm layers." },
   { q: "What do we eat on the mountain?", a: "All meals in the itinerary are included. Lunch is served in the forest by a stream on the way up. Dinner at the hut is hotpot and Western-style dishes, and breakfast on summit day is instant noodles and bread. Hot water for tea or coffee you buy yourself." },
   { q: "Will I see the sea of clouds?", a: "Not guaranteed — cloud and mist cover the peak for much of the year, and some mornings you stand inside the cloud rather than above it. Autumn (Oct–Nov) and early spring give the best chances. The walk, forest and hut are worth it either way." },
@@ -324,7 +339,7 @@ export const tours: Tour[] = [
     name:        "Ho Chi Minh: A Life",
     region:      "north",
     duration:    ["1 Day", "2D1N"],
-    price:       "From $63/person",
+    price:       "From $72/person",
     tagline:     "One man changed a nation. One day to understand why.",
     description: "Follow the physical places that shaped Hồ Chí Minh — from Ba Đình Square to the secret wartime base deep in Ba Vì forest. End at a mountain temple built by the people, not the state. Includes Unlock challenge at K9 Đá Chông.",
     highlights:  [
@@ -357,22 +372,22 @@ export const tours: Tour[] = [
       {
         id:       "1day",
         label:    "1 Day",
-        price:    63,
-        priceVND: 1650000,
+        price:    72,
+        priceVND: 1900000,
         tagline:  "Hanoi → Ba Vì → back by 20:00",
         ctaLabel: "I'm in →",
         ctaNote:  "",
-        waText:   "Hi Morning Vietnam — I'd like to book Ho Chi Minh: A Life (1 Day, $63)",
+        waText:   "Hi Morning Vietnam — I'd like to book Ho Chi Minh: A Life (1 Day, $72)",
       },
       {
         id:       "2d1n",
         label:    "2 Days 1 Night",
-        price:    152,
-        priceVND: 3980000,
+        price:    175,
+        priceVND: 4580000,
         tagline:  "Add a night in Ba Vì forest + hiking morning",
         ctaLabel: "I'm in →",
         ctaNote:  "",
-        waText:   "Hi Morning Vietnam — I'd like to book Ho Chi Minh: A Life (2 Days 1 Night, $152)",
+        waText:   "Hi Morning Vietnam — I'd like to book Ho Chi Minh: A Life (2 Days 1 Night, $175)",
       },
     ],
 
@@ -407,8 +422,8 @@ export const tours: Tour[] = [
     ],
 
     // ── Extended ──
-    priceUSD: 63,
-    priceVND: 1650000,
+    priceUSD: 72,
+    priceVND: 1900000,
     gallery: [
       { src: "/tours/hcm-a-life/2.webp",  alt: "Ho Chi Minh Mausoleum at Ba Đình Square — honor guard marching in formation" },
       { src: "/tours/hcm-a-life/4.webp",  alt: "Ho Chi Minh Stilt House (Nhà sàn) — traditional red wooden architecture with guards" },
@@ -431,7 +446,7 @@ export const tours: Tour[] = [
     },
     valueAnchor: {
       "1day": {
-        headline: "$63. Twelve hours in the places that shaped a nation.",
+        headline: "$72. Twelve hours in the places that shaped a nation.",
         paragraphs: [
           "Transport Hanoi return, all entry fees (Mausoleum complex, K9 Đá Chông, Ba Vì National Park), lunch at Bình Hoa Quán, dedicated host for the day, Unlock Challenge, Welcome pack. Nothing to pay on arrival.",
           "The standard Ba Đình city tour charges $20–35 for a guide who walks you past the rope barriers. This goes further — out of Hanoi, into Ba Vì, to places most tours don't cover. The day ends at a mountain temple built by the people, not the state.",
@@ -445,7 +460,7 @@ export const tours: Tour[] = [
         ],
       },
       "2d1n": {
-        headline: "$152. Two days — the mausoleum, the secret forest base, a night in Ba Vì.",
+        headline: "$175. Two days — the mausoleum, the secret forest base, a night in Ba Vì.",
         paragraphs: [
           "Everything in the 1-day, plus: overnight at Amour Resort Ba Vì, breakfast + dinner Day 2, and a morning hike through tropical forest inside Ba Vì National Park. Different quality of day when you're not racing back to Hanoi.",
           "Ba Vì at dawn — before the resort guests are up and the trails are still empty — is a completely different place from the afternoon visit. The 2D1N is built around that.",
@@ -569,9 +584,9 @@ export const tours: Tour[] = [
     name:        "Sa Pa · Lai Châu",
     region:      "north",
     duration:    ["1D", "2D1N", "3D2N"],
-    price:       "from $123",
-    priceUSD:    52,
-    priceVND:    4760000,
+    price:       "from $141",
+    priceUSD:    141,
+    priceVND:    3710000,
     tagline:     "Overnight sleeper bus, motorbike or car, ethnic minority villages, a tropical forest trek, and a glass bridge at sunset.",
     description: "Leave Hanoi at night. Wake up in the mist of Sa Pa. Spend two days riding through Vietnam's highest mountain pass into Lai Châu — a valley most travelers never find — then back through jungle trails and a glass bridge at 900m. Home by sunrise.",
     highlights: [
@@ -620,64 +635,64 @@ export const tours: Tour[] = [
       {
         id:       "hanoi-car",
         label:    "Hanoi · Car",
-        price:    189,
-        priceVND: 4980000,
+        price:    217,
+        priceVND: 5730000,
         tagline:  "Night bus Hanoi → Sa Pa, then private car all day. Departs Sun & Thu nights.",
         ctaLabel: "I'm in →",
         ctaNote:  "",
-        waText:   "Hi Morning Vietnam — I'd like to book Sa Pa · Lai Châu (From Hanoi, Car Tour, $189/person)",
+        waText:   "Hi Morning Vietnam — I'd like to book Sa Pa · Lai Châu (From Hanoi, Car Tour, $217/person)",
       },
       {
         id:       "hanoi-motor",
         label:    "Hanoi · Motorbike",
-        price:    163,
-        priceVND: 4260000,
+        price:    187,
+        priceVND: 4900000,
         tagline:  "Night bus Hanoi → Sa Pa, then self-ride or backseat on a 125cc. Departs Sun & Thu nights.",
         ctaLabel: "I'm in →",
         ctaNote:  "Valid motorbike licence required for self-ride",
-        waText:   "Hi Morning Vietnam — I'd like to book Sa Pa · Lai Châu (From Hanoi, Motor Tour, $163/person)",
+        waText:   "Hi Morning Vietnam — I'd like to book Sa Pa · Lai Châu (From Hanoi, Motor Tour, $187/person)",
       },
       // ── Departs Hanoi · Single cabin sleeper bus ───────────────
       {
         id:       "hanoi-cabin-car",
         label:    "Hanoi · Cabin · Car",
-        price:    197,
-        priceVND: 5160000,
+        price:    227,
+        priceVND: 5930000,
         tagline:  "Private single cabin on the sleeper bus Hanoi → Sa Pa, then private car all day. Departs Sun & Thu nights.",
         ctaLabel: "I'm in →",
         ctaNote:  "",
-        waText:   "Hi Morning Vietnam — I'd like to book Sa Pa · Lai Châu (From Hanoi, Single Cabin + Car, $197/person)",
+        waText:   "Hi Morning Vietnam — I'd like to book Sa Pa · Lai Châu (From Hanoi, Single Cabin + Car, $227/person)",
       },
       {
         id:       "hanoi-cabin-motor",
         label:    "Hanoi · Cabin · Motorbike",
-        price:    171,
-        priceVND: 4480000,
+        price:    197,
+        priceVND: 5150000,
         tagline:  "Private single cabin on the sleeper bus Hanoi → Sa Pa, then self-ride or backseat on a 125cc. Departs Sun & Thu nights.",
         ctaLabel: "I'm in →",
         ctaNote:  "Valid motorbike licence required for self-ride",
-        waText:   "Hi Morning Vietnam — I'd like to book Sa Pa · Lai Châu (From Hanoi, Single Cabin + Motorbike, $171/person)",
+        waText:   "Hi Morning Vietnam — I'd like to book Sa Pa · Lai Châu (From Hanoi, Single Cabin + Motorbike, $197/person)",
       },
       // ── Departs Sa Pa ──────────────────────────────────────────
       {
         id:       "sapa-car",
         label:    "Sa Pa · Car",
-        price:    147,
-        priceVND: 3850000,
+        price:    169,
+        priceVND: 4430000,
         tagline:  "Start from Sa Pa — private car all day. Mon & Fri departures, or any day for groups of 3+.",
         ctaLabel: "I'm in →",
         ctaNote:  "",
-        waText:   "Hi Morning Vietnam — I'd like to book Sa Pa · Lai Châu (From Sa Pa, Car Tour, $147/person)",
+        waText:   "Hi Morning Vietnam — I'd like to book Sa Pa · Lai Châu (From Sa Pa, Car Tour, $169/person)",
       },
       {
         id:       "sapa-motor",
         label:    "Sa Pa · Motorbike",
-        price:    123,
-        priceVND: 3230000,
+        price:    141,
+        priceVND: 3710000,
         tagline:  "Start from Sa Pa — self-ride or backseat. Mon & Fri departures, or any day for groups of 3+.",
         ctaLabel: "I'm in →",
         ctaNote:  "Valid motorbike licence required for self-ride",
-        waText:   "Hi Morning Vietnam — I'd like to book Sa Pa · Lai Châu (From Sa Pa, Motor Tour, $123/person)",
+        waText:   "Hi Morning Vietnam — I'd like to book Sa Pa · Lai Châu (From Sa Pa, Motor Tour, $141/person)",
       },
     ],
 
@@ -823,7 +838,7 @@ export const tours: Tour[] = [
       closingLine: "Two days. One mountain pass. A valley most tourists will never find.",
     },
     valueAnchor: {
-      headline: "From $123. For a route that exists outside the tourist circuit entirely.",
+      headline: "From $141. For a route that exists outside the tourist circuit entirely.",
       paragraphs: [
         "There is no Klook listing for O Quy Hồ. No GetYourGuide page for Sì Thâu Chải Village. The glass bridge at Rồng Mây only opened in 2023 and still has no English-language operator running it properly. We built this route because the northwest deserves better than what the standard Sapa circuit offers.",
         "The price covers sleeper bus both ways, transport all day, all meals, a fully-hosted village homestay, jungle trek with trail lunch, glass bridge entry, Unlock Challenge, and a dedicated host for 48 hours. The only thing not included is whatever you buy at the Sa Pa night market on Day 2.",
@@ -957,40 +972,40 @@ export const tours: Tour[] = [
     tagline:     "The valley that rewards those who stay.",
     description: "Rice terraces, White Thai families, and challenges you won't find in any guidebook. One day minimum. Three days maximum. The valley decides.",
     duration:    ["1 Day", "2D1N", "3D2N"],
-    price:       "From $81/person",
-    priceUSD:    81,
-    priceVND:    2120000,
+    price:       "From $93/person",
+    priceUSD:    93,
+    priceVND:    2440000,
 
     durationOptions: [
       {
         id:       "1day",
         label:    "1 Day",
-        price:    81,
-        priceVND: 2120000,
+        price:    93,
+        priceVND: 2440000,
         tagline:  "Hanoi → Thung Khe → Mai Châu → back by 10:30 PM",
         ctaLabel: "I'm in →",
         ctaNote:  "",
-        waText:   "Hi Morning Vietnam — I'd like to book Unlock Mai Châu (1 Day, $81)",
+        waText:   "Hi Morning Vietnam — I'd like to book Unlock Mai Châu (1 Day, $93)",
       },
       {
         id:       "2d1n",
         label:    "2 Days 1 Night",
-        price:    134,
-        priceVND: 3510000,
+        price:    154,
+        priceVND: 4040000,
         tagline:  "Hanoi → Thung Khe → Mai Châu → overnight → back Day 2",
         ctaLabel: "I'm in →",
         ctaNote:  "",
-        waText:   "Hi Morning Vietnam — I'd like to book Unlock Mai Châu (2 Days 1 Night, $134)",
+        waText:   "Hi Morning Vietnam — I'd like to book Unlock Mai Châu (2 Days 1 Night, $154)",
       },
       {
         id:       "3d2n",
         label:    "3 Days 2 Nights",
-        price:    211,
-        priceVND: 5520000,
+        price:    243,
+        priceVND: 6350000,
         tagline:  "Hanoi → Mai Châu → Pà Cò → Cao Phong → back Day 3",
         ctaLabel: "I'm in →",
         ctaNote:  "",
-        waText:   "Hi Morning Vietnam — I'd like to book Unlock Mai Châu (3 Days 2 Nights, $211)",
+        waText:   "Hi Morning Vietnam — I'd like to book Unlock Mai Châu (3 Days 2 Nights, $243)",
       },
     ],
 
@@ -1063,7 +1078,7 @@ export const tours: Tour[] = [
         headline: "Twelve hours. The valley most people only photograph from a bus window.",
         bullets: [
           "Thung Khe Pass at 1,000m — before the tour buses arrive",
-          "Chiều Cave: 230 steps up the cliff face. Silent inside. Worth every step.",
+          "Chiều Cave: 230m up the cliff face. Silent inside. Worth every step.",
           "Gò Lào Waterfall — off every standard itinerary. Bring a change of clothes.",
           "Village cycling at golden hour while the Unlock Challenge runs",
           "Batik wax dyeing + bamboo rice with Thai families who've done this their whole lives",
@@ -1106,7 +1121,7 @@ export const tours: Tour[] = [
     },
     valueAnchor: {
       "1day": {
-        headline: "$89. Work out what that covers.",
+        headline: "$93. Work out what that covers.",
         paragraphs: [
           "Transport from Hanoi (return), lunch, dinner, all activity fees, cave entrance, dedicated host for 12 hours. The Unlock Challenge included.",
           "Most day tours to Mai Châu charge $40–50 for a bus seat, a buffet, and a photo stop. This is what the other $35–45 buys: actual access, small group, and a guide who knows the valley personally.",
@@ -1121,7 +1136,7 @@ export const tours: Tour[] = [
         ],
       },
       "2d1n": {
-        headline: "$134. Two days, everything included — do the math.",
+        headline: "$154. Two days, everything included — do the math.",
         paragraphs: [
           "Transport (return), all meals Day 1 lunch through Day 2 lunch, homestay accommodation, all activities across both days, dedicated host. Nothing to pay on arrival.",
           "A comparable overnight tour elsewhere charges $80–100 for transport + room alone. Content — the cave, the waterfall, the challenge, the workshop — is extra, or absent.",
@@ -1136,7 +1151,7 @@ export const tours: Tour[] = [
         ],
       },
       "3d2n": {
-        headline: "$211. Three days, two valleys, two cultures. The math is embarrassing.",
+        headline: "$243. Three days, two valleys, two cultures. The math is embarrassing.",
         paragraphs: [
           "Both Mai Châu days, plus: Bò Ấm hot spring, a second night at A La Homestay in Pà Cò, all Day 3 meals, Hmong paper workshop, bánh giầy pounding, cloud hunt at Hang Kia and the Cao Phong orange farm stop. Both homestays included.",
           "You'd spend more than this booking accommodation alone across three nights in the north — without the transport, the host, or any of the access.",
@@ -1204,7 +1219,7 @@ export const tours: Tour[] = [
       {
         badges: ["Hiking", "Nature"],
         time: "09:25 – 11:45",
-        title: "Chiều Cave — 230 Steps Into the Mountain",
+        title: "Chiều Cave — 230m Up Into the Mountain",
         desc: "A stone staircase cut into the cliff face leads up 230m to a cave the tour buses don't reach. Inside: stalactites, silence, and a view back over the valley through the mouth of the rock. The climb takes about 30 minutes. The descent is easier. Both are worth it.",
         highlight: true,
         durationOnly: "1day",
@@ -1542,7 +1557,7 @@ export const tours: Tour[] = [
     name:        "Mai – Mộc in 1 Trip",
     region:      "north",
     duration:    ["3D2N"],
-    price:       "from $216",
+    price:       "from $248",
     tagline:     "Two valleys, two ethnic groups, one trek most people never find.",
     description: "Mai Châu to Mộc Châu in three days. White Thai villages, a cave most tours don't climb to, natural hot springs, a night with a Hmong family at 1,200m, cloud hunting at dawn, and a forest trek connecting two villages that doesn't appear on any standard itinerary.",
     highlights: [
@@ -1570,8 +1585,8 @@ export const tours: Tour[] = [
       {
         id:       "3d2n",
         label:    "3 Days 2 Nights",
-        price:    216,
-        priceVND: 5660000,
+        price:    248,
+        priceVND: 6510000,
         tagline:  "Hanoi → Mai Châu → Pà Cò → Hang Táu → back Day 3",
         ctaLabel: "I'm in →",
         ctaNote:  "Tell us your travel dates and group size — we'll get back to you within 24 hours.",
@@ -1579,8 +1594,8 @@ export const tours: Tour[] = [
       },
     ],
 
-    priceUSD: 216,
-    priceVND: 5660000,
+    priceUSD: 248,
+    priceVND: 6510000,
 
     gallery: [
       { src: "/tours/mai-moc-in-1-trip/1.webp",  alt: "Mai – Mộc in 1 Trip" },
@@ -1604,7 +1619,7 @@ export const tours: Tour[] = [
         headline: "The standard Mai Châu day tour shows you the valley from a distance. This one puts you in it for three days.",
         bullets: [
           "Two valleys, two ethnic groups: White Thai in Mai Châu, H'Mông in Pà Cò at 1,200m",
-          "The Phiêng Cành → Hang Táu trek: 4 hours through primary forest, no trail markers, not on any operator's menu",
+          "The Phiêng Cành → Hang Táu trek: 5 hours through primary forest, no trail markers, not on any operator's menu",
           "Day 3 dawn: Hang Kia valley disappears into the clouds. You're standing above it.",
         ],
         closingLine: "Two valleys. One trip. Nothing like it on the market.",
@@ -1688,7 +1703,7 @@ export const tours: Tour[] = [
       {
         badges: ["Hiking", "Nature"],
         time: "08:30 – 11:00",
-        title: "Chiều Cave — 230 Steps Into the Mountain",
+        title: "Chiều Cave — 230m Up Into the Mountain",
         desc: "Stone staircase cut into the cliff face, 230m up to a cave carved into the mountainside. Stalactites, silence, and a view back over the valley through the mouth of the rock. Takes about 30 minutes each way.",
         highlight: true,
       },
@@ -1762,7 +1777,7 @@ export const tours: Tour[] = [
     price:       "From $134/person",
     priceUSD:    134,
     priceVND:    3500000,
-    priceNote:   "From $123 / 3,200,000 ₫ for groups of 5+",
+    hidePrice:   true,
     tagline:     "Trek wild coastline, camp on a deserted beach, and watch the first sunrise to touch Vietnamese territory.",
     description: "Two days on Vietnam's most remote coastal trail, ending at Mũi Đôi — the easternmost point of the Vietnamese mainland. No road reaches here. Trek from Đầm Môn fishing village through scrub forest and wild coast to Bãi Rạng beach camp on Day 1. Pre-dawn on Day 2, follow the cliff path 500m to the headland. Mũi Đôi is the first land in Vietnam to see the sun each morning. BBQ beach dinner, boat transfer to Bãi Thắm, and back to Nha Trang by afternoon.",
     highlights: [
@@ -1788,13 +1803,6 @@ export const tours: Tour[] = [
     image:      "/tours/mui-doi/1.webp",
 
     selectorMode: 'vehicle-only',
-
-    discountPolicy: {
-      rules: [
-        { label: "1 – 4 people",  value: "$134 / 3,500,000 ₫ per person" },
-        { label: "5 – 12 people", value: "$123 / 3,200,000 ₫ per person" },
-      ],
-    },
 
     panoramicImage: "/tours/mui-doi/panoramic.webp",
 
@@ -1853,7 +1861,7 @@ export const tours: Tour[] = [
 
     valueAnchor: {
       "2d1n": {
-        headline: "From $134. Two days, a wild beach camp, and a sunrise at the easternmost point in Vietnam.",
+        headline: "Two days, a wild beach camp, and a sunrise at the easternmost point in Vietnam.",
         paragraphs: [
           "Included: van Nha Trang ↔ Đầm Môn, all meals (2 breakfasts, 2 lunches, 1 BBQ beach dinner), tents and sleeping mats, boat transfer to Bãi Thắm, local guide, Morning Vietnam host, welcome pack. Sleeping bag or liner recommended — not included.",
           "There is no standard tour to Mũi Đôi. Day boat trips to Vân Phong Bay take you around the headland — you see it from the water. To stand at the tip at sunrise requires 2 days. This is the only packaged route that gets you there.",
@@ -2042,9 +2050,9 @@ export const tours: Tour[] = [
     name:        "Lai Châu Loop",
     region:      "north",
     duration:    ["3D2N"],
-    price:       "From $161",
-    priceUSD:    161,
-    priceVND:    4200000,
+    price:       "From $185",
+    priceUSD:    185,
+    priceVND:    4830000,
     tagline:     "3 cultures. 1 stone plateau. The Black River, from the road and from the water.",
     description: "Three days through a Northwest of Vietnam most tours skip — Sìn Hồ's high roads, Mường Lay's flooded-valley lake town, the stone plateau of Tủa Chùa, a boat crossing on the Da River, and Sì Thâu Chải Village at sunset. Thai, H'Mông, and Red Dao in one loop.",
     highlights: [
@@ -2074,58 +2082,58 @@ export const tours: Tour[] = [
     panoramicImage: "/tours/lai-chau-loop/panorama.webp",
 
     gallery: [
-      { src: "/tours/lai-chau-loop/1.webp",  alt: "Da River reservoir at Mường Lay — flooded valley lake town at 270m in the northwest" },
-      { src: "/tours/lai-chau-loop/2.webp",  alt: "Suspension bridge at Pa Phông above the Da River lake at dusk" },
-      { src: "/tours/lai-chau-loop/3.webp",  alt: "Stone karst plateau of Tủa Chùa — bare limestone at 1,300m, Điện Biên province" },
-      { src: "/tours/lai-chau-loop/4.webp",  alt: "Thác Bay waterfall in primary jungle near Sìn Hồ at 1,450m" },
-      { src: "/tours/lai-chau-loop/5.webp",  alt: "Morning mist over the Da River lake — view from the Pa Phông homestay at dawn" },
-      { src: "/tours/lai-chau-loop/6.webp",  alt: "Red Dao women at Sì Thâu Chải Village village — embroidered headdress and traditional dress" },
-      { src: "/tours/lai-chau-loop/7.webp",  alt: "Boat crossing the Da River reservoir — drowned valley between Điện Biên and Lai Châu" },
-      { src: "/tours/lai-chau-loop/8.webp",  alt: "San Thàng cultural market at dawn — local produce and Thai minority vendors" },
-      { src: "/tours/lai-chau-loop/9.webp",  alt: "Road through Cát Chùa Sì — high ridge section above the northwest plateau" },
-      { src: "/tours/lai-chau-loop/10.webp", alt: "Cầu Hang Tôm bridge above the Da River reservoir — flooded valley below" },
-      { src: "/tours/lai-chau-loop/11.webp", alt: "Sunset over the Da River lake at Mường Lay — mountains framing the reservoir" },
-      { src: "/tours/lai-chau-loop/12.webp", alt: "Tả Phìn plateau road through H'Mông settlements on the Tủa Chùa stone plateau" },
-      { src: "/tours/lai-chau-loop/13.webp", alt: "Thành Lống Vàng viewpoint — limestone karst formations at the edge of the Tủa Chùa plateau" },
-      { src: "/tours/lai-chau-loop/14.webp", alt: "Thai fisherman setting nets on the Da River lake at Mường Lay — evening thả lưới" },
-      { src: "/tours/lai-chau-loop/15.webp", alt: "Sì Thâu Chải Village village at 1,450m — Red Dao settlement with Lai Châu valley below" },
-      { src: "/tours/lai-chau-loop/16.webp", alt: "Lao Chải 1 community village — lunch stop beside the river after the Da River boat crossing" },
-      { src: "/tours/lai-chau-loop/17.webp", alt: "Thác Tác Tình waterfall in highland forest at 1,000m — Lai Châu province" },
-      { src: "/tours/lai-chau-loop/18.webp", alt: "Pa Phông suspension bridge at first light — mist over the Da River lake" },
-      { src: "/tours/lai-chau-loop/19.webp", alt: "Small group on the Tủa Chùa stone plateau — bare karst landscape unique in northwest Vietnam" },
+      { src: "/tours/lai-chau-loop/1.webp",  alt: "A mountain road winding through green forest on the Lai Châu Loop, seen from above" },
+      { src: "/tours/lai-chau-loop/2.webp",  alt: "A motorbike parked on a bridge above the Da River lake, limestone peaks on the far shore" },
+      { src: "/tours/lai-chau-loop/3.webp",  alt: "A red suspension bridge over the green Da River, a long-tail boat moored below" },
+      { src: "/tours/lai-chau-loop/4.webp",  alt: "Tủa Chùa stone plateau — jagged grey limestone and conical hills under a blue sky" },
+      { src: "/tours/lai-chau-loop/5.webp",  alt: "A traveller with arms wide on the Tủa Chùa stone plateau, a conical mountain behind" },
+      { src: "/tours/lai-chau-loop/6.webp",  alt: "Three riders standing on limestone rocks on the Tủa Chùa stone plateau" },
+      { src: "/tours/lai-chau-loop/7.webp",  alt: "Local hosts and travellers resting among sharp limestone pinnacles, some in traditional dress" },
+      { src: "/tours/lai-chau-loop/8.webp",  alt: "The Da River winding through a wide green valley under low cloud" },
+      { src: "/tours/lai-chau-loop/9.webp",  alt: "A tall waterfall dropping through forest beside a hillside path in Lai Châu" },
+      { src: "/tours/lai-chau-loop/10.webp", alt: "A long road bridge across the calm Da River lake" },
+      { src: "/tours/lai-chau-loop/11.webp", alt: "Inside Hang Khó Chua La cave — limestone formations lit in warm colours" },
+      { src: "/tours/lai-chau-loop/12.webp", alt: "Hang Khó Chua La cave — a walkway through limestone chambers lit purple and gold" },
+      { src: "/tours/lai-chau-loop/13.webp", alt: "A traveller by a wooden welcome sign in Mường Lay, a White Thai village on the Da River" },
+      { src: "/tours/lai-chau-loop/14.webp", alt: "H'Mông women and children in colourful pleated skirts at a highland market" },
+      { src: "/tours/lai-chau-loop/15.webp", alt: "A woman in a pink headscarf stitching embroidery at a highland market" },
+      { src: "/tours/lai-chau-loop/16.webp", alt: "Stalls of red cloth and embroidered textiles at a highland market" },
+      { src: "/tours/lai-chau-loop/17.webp", alt: "A dog on a hilltop above a sea of clouds at sunrise" },
+      { src: "/tours/lai-chau-loop/18.webp", alt: "A rider passing the thatched welcome gate of Lao Chải 1 village" },
+      { src: "/tours/lai-chau-loop/19.webp", alt: "A traveller swimming in the pool beneath a forest waterfall in Lai Châu" },
     ],
 
     durationOptions: [
       {
         id:       "self-ride",
         label:    "Self-ride",
-        price:    161,
-        priceVND: 4200000,
+        price:    185,
+        priceVND: 4830000,
         tagline:  "Hanoi → Tam Đường · Sìn Hồ · Mường Lay · Tủa Chùa · Pa Phông · Da River Boat · Sì Thâu Chải Village → Hanoi",
         ctaLabel: "I'm in →",
         ctaNote:  "",
         waText:   "Hi Morning Vietnam — I'd like to book the Lai Châu Loop (3D2N, self-ride)",
         paxTiers: [
-          { min: 1,  max: 2,  price: 161, priceVND: 4200000, note: "This trip joins an existing group — we depart once at least 3 guests confirm the same date." },
-          { min: 3,  max: 5,  price: 161, priceVND: 4200000 },
-          { min: 6,  max: 9,  price: 149, priceVND: 3900000 },
-          { min: 10, max: 14, price: 141, priceVND: 3690000 },
+          { min: 1,  max: 2,  price: 185, priceVND: 4830000, note: "This trip joins an existing group — we depart once at least 3 guests confirm the same date." },
+          { min: 3,  max: 5,  price: 185, priceVND: 4830000 },
+          { min: 6,  max: 9,  price: 171, priceVND: 4490000 },
+          { min: 10, max: 14, price: 162, priceVND: 4240000 },
         ],
       },
       {
         id:       "easy-rider",
         label:    "Easy-rider",
-        price:    207,
-        priceVND: 5400000,
+        price:    238,
+        priceVND: 6210000,
         tagline:  "Hanoi → Tam Đường · Sìn Hồ · Mường Lay · Tủa Chùa · Pa Phông · Da River Boat · Sì Thâu Chải Village → Hanoi",
         ctaLabel: "I'm in →",
         ctaNote:  "",
         waText:   "Hi Morning Vietnam — I'd like to book the Lai Châu Loop (3D2N, Easy-rider)",
         paxTiers: [
-          { min: 1,  max: 2,  price: 207, priceVND: 5400000, note: "This trip joins an existing group — we depart once at least 3 guests confirm the same date." },
-          { min: 3,  max: 5,  price: 207, priceVND: 5400000 },
-          { min: 6,  max: 9,  price: 199, priceVND: 5200000 },
-          { min: 10, max: 14, price: 197, priceVND: 5130000 },
+          { min: 1,  max: 2,  price: 238, priceVND: 6210000, note: "This trip joins an existing group — we depart once at least 3 guests confirm the same date." },
+          { min: 3,  max: 5,  price: 238, priceVND: 6210000 },
+          { min: 6,  max: 9,  price: 229, priceVND: 5980000 },
+          { min: 10, max: 14, price: 227, priceVND: 5900000 },
         ],
       },
     ],
@@ -2311,7 +2319,7 @@ export const tours: Tour[] = [
       {
         badgeLabel: "Trek",
         time: "Afternoon · Day 3",
-        title: "Tác Tình Waterfall - Hidden Gem in the Forest",
+        title: "Tác Tình Waterfall — A Cold, Clear Pool in the Forest",
         desc: "Thác Tác Tình drops through a forest clearing at 1,000m, accessible by a short trail from the road. The pool at the base is cold and clear, the surrounding jungle dense. The road at this hour is quiet enough that you often have it to yourselves.",
         highlight: false,
       },
@@ -2780,6 +2788,7 @@ export const tours: Tour[] = [
     price:       "from $67",
     priceUSD:    67,
     priceVND:    1750000,
+    hidePrice:   true,
     tagline:     "Two days through the Mường Hoa valley — Black H'Mông villages, rice terraces, and a night in Tả Van.",
     description: "Hanoi sleeper bus to Sa Pa, then two days on foot through the Mường Hoa valley. Day 1 follows the classic route: Ý Linh Hồ, Lao Chải, Tả Van — Black H'Mông villages strung along the valley's terrace edges, ending with a night at a local H'Mông homestay. Day 2 continues to Giàng Tả Chải, explores the village, eats lunch in the bản, then returns to Sa Pa by car and back to Hanoi by evening bus. The most-trekked route in Sa Pa — done the right way.",
     highlights: [
@@ -2907,10 +2916,10 @@ export const tours: Tour[] = [
 
     valueAnchor: {
       "2d1n": {
-        headline: "$67. Two days in the Mường Hoa valley — Hanoi, three villages, homestay, all meals included.",
+        headline: "Two days in the Mường Hoa valley — Hanoi, three villages, homestay, all meals included.",
         paragraphs: [
           "Included: sleeper bus Hanoi ↔ Sa Pa (both ways), private car where needed, all meals from Day 1 lunch through Day 2 lunch, H'Mông homestay at Tả Van, dedicated host both days, Unlock Challenge, welcome pack. No hidden fees.",
-          "The standard market for this format — 2 days, Hanoi bus, homestay, guide — runs $56–89 depending on operator and group size. Morning Vietnam runs small groups only, no joined groups, local host (not a hired agency guide). The price sits in the middle of the market for a product that's built differently.",
+          "The standard market for this format — 2 days, Hanoi bus, homestay, guide — is mostly joined groups led by agency guides. Morning Vietnam runs small groups only, no joined groups, local host (not a hired agency guide) — the same format, built differently.",
         ],
         compareTable: [
           { metric: "Group size",       typical: "Up to 20+ (joined groups)", us: "Max 12 · no joined groups" },
@@ -3044,6 +3053,7 @@ export const tours: Tour[] = [
     price:       "from $52",
     priceUSD:    52,
     priceVND:    1360000,
+    hidePrice:   true,
     tagline:     "Terraced rice fields, a Red Dao village, and a valley most Sa Pa visitors never reach — one day or two.",
     description: "Leave Sa Pa and trek into Nậm Cang — a Red Dao village 30km south, deep in the Hoàng Liên Sơn range, sitting at the edge of terraced fields that drop in layers toward the valley floor. One day covers the route from Nậm Sài through the rice terraces to the village. Two days starts from Hanoi, adds a night in a Black H'Mông homestay at Tả Van, and approaches Nậm Cang from Giàng Tả Chải across a longer trekking route.",
     highlights: [
@@ -3207,7 +3217,7 @@ export const tours: Tour[] = [
 
     valueAnchor: {
       "1day": {
-        headline: "$52. A full day in Nậm Cang — the valley the coach tours don't reach.",
+        headline: "A full day in Nậm Cang — the valley the coach tours don't reach.",
         paragraphs: [
           "Included: private car Sa Pa ↔ Nậm Sài, full trekking route through the terraces, lunch at the village, dedicated Morning Vietnam host, Unlock Challenge, welcome pack. Min group 3, max 12.",
           "Standard Sa Pa day tours charge $20–35 for Cat Cat Village + a viewpoint stop. This covers a route those operators don't run — because they don't have the local contacts to run it.",
@@ -3221,7 +3231,7 @@ export const tours: Tour[] = [
         ],
       },
       "2d1n": {
-        headline: "$111. Two full days — Hanoi, three villages, two ethnic groups, everything included.",
+        headline: "Two full days — Hanoi, three villages, two ethnic groups, everything included.",
         paragraphs: [
           "Included: sleeper bus Hanoi ↔ Sa Pa (both ways), private car on both days, all meals from Day 1 lunch through Day 2 dinner, H'Mông homestay at Tả Van, Red Dao herbal bath in Sa Pa, all activity fees, dedicated host, Unlock Challenge, welcome pack.",
           "The comparable product elsewhere — bus + basic homestay + one guided walk — costs $80–100 and covers a fraction of the ground.",
@@ -3370,7 +3380,7 @@ export const tours: Tour[] = [
         badge: "free", badgeLabel: "Herb Bath",
         time: "17:45 – 18:45 · Day 2 (2D1N)",
         title: "Red Dao Herbal Bath — Sa Pa",
-        desc: "The day ends with a Red Dao herbal bath in Sa Pa — a blend of 10–12 mountain herbs prepared by Red Dao women, used for centuries to treat muscle fatigue and joint pain after fieldwork. The preparation is authentic: the herbs are the same ones used in the villages, sourced from the hills above Sa Pa, not a commercial formula. About 45 minutes in a wooden tub. After two full days of trekking through the valley, the timing makes sense.",
+        desc: "The day ends with a Red Dao herbal bath in Sa Pa — a blend of 10–12 mountain herbs prepared by Red Dao women, used for centuries to treat muscle fatigue and joint pain after fieldwork. Nothing about it is staged: the herbs are the same ones used in the villages, sourced from the hills above Sa Pa, not a commercial formula. About 45 minutes in a wooden tub. After two full days of trekking through the valley, the timing makes sense.",
         highlight: true,
         durationOnly: "2d1n",
       },
@@ -3425,6 +3435,7 @@ export const tours: Tour[] = [
     price:       "from $86",
     priceUSD:    86,
     priceVND:    2250000,
+    hidePrice:   true,
     tagline:     "A limestone cave, a jungle trek to an untouched waterfall, and the highest viewpoint in Lai Châu — all in one day from Sa Pa.",
     description: "Leave Sa Pa at dawn. Visit Tiên Sơn Cave, then ride motorbike taxis deep into the jungle to the trailhead at 430m. Trek up through primary forest — gaining 470 metres of altitude — to Nậm Lúc Waterfall, swim, eat lunch among the trees, then push to the summit at 900m. Car option ends at Linh Ứng Temple (1,250m) — the best sunset view in all of Lai Châu. Back in Sa Pa by evening.",
     highlights: [
@@ -3556,7 +3567,7 @@ export const tours: Tour[] = [
     },
 
     valueAnchor: {
-      headline: "From $86. For a waterfall most northwest travellers walk past without knowing exists.",
+      headline: "A waterfall most northwest travellers walk past without knowing exists.",
       paragraphs: [
         "Nậm Lúc is not on any standard tour operator's menu because getting there requires: a driver who knows the road, motorbike taxi contacts at the trailhead, and a guide who's done the forest route before. We have all three, built into the price.",
         "Included: private transport Sa Pa ↔ Lai Châu all day, motorbike taxi in and out of the jungle, cave entrance, jungle lunch, full-day host, Unlock Challenge, welcome pack. Min group 3, max 12 — this never runs as a coach tour.",
@@ -3682,6 +3693,7 @@ export const tours: Tour[] = [
     price:       "from $184",
     priceUSD:    184,
     priceVND:    4790000,
+    hidePrice:   true,
     tagline:     "Hanoi to Lai Châu direct — caves, villages, a waterfall, and a sunset monastery. No Sa Pa required.",
     description: "Skip Sa Pa entirely. Take the overnight bus from Hanoi straight into Lai Châu city — then spend two full days in a valley most northwest travellers never reach. Day 1: Động PuSamCap, Lao Chải 1 village, Thác Tác Tình waterfall, sunset and homestay at Sì Thâu Chải Village. Day 2: full jungle trek to Nậm Lúc Waterfall, then Chùa Linh Ứng at dusk — the highest viewpoint in Lai Châu. Sleeper bus back to Hanoi overnight. Car or motorbike — same two days, different way of taking them in.",
     highlights: [
@@ -3841,7 +3853,7 @@ export const tours: Tour[] = [
     },
 
     valueAnchor: {
-      headline: "From $184. For two full days in the part of the northwest that doesn't get visited.",
+      headline: "Two full days in the part of the northwest that doesn't get visited.",
       paragraphs: [
         "The price includes both sleeper buses, private car or motorbike for two full days, all meals from Day 1 breakfast through Day 2 dinner, homestay at Sì Thâu Chải Village, hotel (arrival morning and departure night), all entrance fees, motorbike taxi into the Nậm Lúc jungle, full-day host, Unlock Challenge, and welcome pack.",
         "Min group 3, max 12. Departs Monday nights — flexible for private groups of 3 or more.",
@@ -3980,6 +3992,7 @@ export const tours: Tour[] = [
     price:       "From $192",
     priceUSD:    203,
     priceVND:    5300000,
+    hidePrice:   true,
     tagline:     "Three days from Hanoi to the roof of Indochina — village trekking on Day 1, a 2,800m wilderness camp on Day 2, and a 3,143m summit at dawn on Day 3.",
     description: "The full Fansipan experience from Hanoi, on the north-face Trạm Tôn route — the most established trekking approach to the highest point in Indochina. Day 1 eases you in: sleeper bus to Sa Pa, afternoon trek through Ý Linh Hồ, Lao Chải and Tả Van — Black H'Mông and Giáy villages in the Mường Hoa valley — before returning to Sa Pa for the night. Day 2 is the climb: drive to Trạm Tôn trailhead (1,900m — top of O Quy Hồ Pass, Vietnam's highest mountain pass) and trek 6km through cloud forest and bamboo to a wilderness camp at 2,800m. Fall asleep above the cloud layer. Day 3 starts at 4:30am — summit push to 3,143m as the sun rises over the Hoàng Liên range. At this hour, before the cable car starts running, Fansipan is one of the most extraordinary places in Indochina to watch a sunrise. Collect your summit certificate, descend, soak in a Red Dao herbal bath in Sa Pa, and board the overnight bus back to Hanoi. All national park permits, forest ranger clearances, and licensed guide requirements are arranged — mandatory since 2026.",
     highlights: [
@@ -4315,6 +4328,7 @@ export const tours: Tour[] = [
     price:       "From $140",
     priceUSD:    148,
     priceVND:    3850000,
+    hidePrice:   true,
     tagline:     "Summit Fansipan the right way — two days on the trail from Trạm Tôn, a 2,800m wilderness camp, and a dawn ascent to 3,143m.",
     description: "The trekking-only version of the Fansipan route — for those already in Sa Pa who want to go straight to the mountain. Day 1 drives from Sa Pa to Trạm Tôn trailhead at 1,900m — the top of O Quy Hồ Pass, Vietnam's highest mountain pass — and climbs 6km through three vegetation zones: cloud forest, bamboo above 2,000m, and alpine scrub approaching 2,600m. Camp at 2,800m on an exposed ridge, above the cloud layer. Day 2 starts at 4:30am: summit push to Fansipan 3,143m — the highest point in Vietnam, Laos, and Cambodia — as the sun rises over the Hoàng Liên range, summit certificate, then descent back to Sa Pa. All national park permits, forest ranger clearances, and licensed guide requirements are included — mandatory since 2026. Hanoi pickup available (+450,000₫/person).",
     highlights: [
@@ -4616,6 +4630,7 @@ export const tours: Tour[] = [
     price:       "From $178",
     priceUSD:    186,
     priceVND:    4850000,
+    hidePrice:   true,
     tagline:     "Three days from Hanoi into the densest primary forest on any top-10 Vietnamese peak — Lai Châu culture on Day 1, a full summit traverse on Days 2–3, finishing in a Red Dao village with a herbal bath.",
     description: "Putaleng is 3,049m and Vietnam's third highest peak — but what makes it different from every other peak on that list is the forest. The Tà Lèng approach on the Lai Châu side of the Hoàng Liên Sơn range is primary old-growth that has never been commercially logged: cloud forest below 2,000m, a bamboo belt above it, and above that a rhododendron ridge so dense the sub-summit at 2,400m is simply called Rhododendron Peak. Day 1 is Lai Châu: sleeper bus from Hanoi, Pusamcap cave, and an evening in Lao Chải 1 — an H'Mông village at the foot of the mountain. Day 2 is the climb: motorbike taxi to the trailhead, a full day through old-growth forest, shelter and lunch at 2,522m, summit at 3,049m in the afternoon, sleep at the shelter. Day 3 is the descent — not back the way you came, but a traverse: down through the rhododendron ridge at Rhododendron Peak, through old-growth all the way to Sì Thâu Chải village — a Red Dao community where the herbal bath closes the journey. Two mountain communities, two different slopes, one summit in between.",
     highlights: [
@@ -4936,6 +4951,7 @@ export const tours: Tour[] = [
     price:       "From $126",
     priceUSD:    136,
     priceVND:    3550000,
+    hidePrice:   true,
     tagline:     "Two days, one summit, and a descent through the densest rhododendron forest in the northwestern highlands — the direct Putaleng route from Sa Pa.",
     description: "The trekking-only version of the Putaleng traverse — for those already in Sa Pa who want to go straight to the mountain. Day 1 picks up from Sa Pa hotel, drives to Tà Lèng on the Lai Châu side of the Hoàng Liên range, motorbike taxi to the trailhead at 1,700m, and climbs through primary old-growth to a mountain shelter at 2,522m and the summit at 3,049m in the afternoon. Day 2 descends via the Sì Thâu Chải route — not back the way you came — crossing Rhododendron Peak ridge at 2,400m and finishing in a Red Dao village with a traditional herbal bath before returning to Sa Pa. No out-and-back: the route traverses the full mountain from one valley to another, crossing two ethnic communities in the process.",
     highlights: [
@@ -5210,6 +5226,7 @@ export const tours: Tour[] = [
     price:       "From $53",
     priceUSD:    68,
     priceVND:    1780000,
+    hidePrice:   true,
     tagline:     "One day inside the old-growth forest of Hoàng Liên National Park — ancient trees, a stream and a waterfall, back in Sa Pa by evening.",
     description: "A full day on foot in the old-growth forest of Hoàng Liên National Park, half an hour from Sa Pa town. After registering at the park entrance you climb through forest ridges and rocky slopes to a sturdy rest hut at around 2,200m, where lunch is served in the forest. The afternoon goes deeper into the core of the forest, among rare trees such as trâm ổi and ancient wild tea, before a descent past a stream and a large waterfall hidden in the old growth. About 11km and 800m of climbing in total, with a guide and porter throughout and a car waiting at the end of the trail.",
     highlights: [
@@ -5409,6 +5426,8 @@ export const tours: Tour[] = [
     priceUSD:    222,
     priceVND:    5800000,
     hidePrice:   true,
+    seoTitle:       "Ky Quan San Tour from Hanoi: 4-Day Bach Moc Luong Tu Trek",
+    seoDescription: "4 days from Hanoi to Ky Quan San (Bach Moc Luong Tu, 3,046m): sleeper bus, Sa Pa valley walk, two nights at Núi Muối hut. Guide, porter and meals included.",
     tagline:     "Four days from Hanoi to Vietnam's fourth-highest peak (Bạch Mộc Lương Tử, 3,046m) — Giáy villages near Sa Pa, two nights at the Núi Muối hut, and a Dao herbal bath to finish.",
     description: "Ky Quan San — known to trekkers as Bạch Mộc Lương Tử — is 3,046m on the Lào Cai–Lai Châu border and the fourth-highest peak in Vietnam. This four-day version starts easy: a premium sleeper bus from Hanoi to Sa Pa, and an afternoon walk through the villages of Y Linh Hồ, Lao Chải and Tả Van to meet Giáy culture. Day 2 is the climb from the Ky Quan San trailhead (1,136m), through cardamom and bamboo forest, to the Núi Muối hut at around 2,100m for sunset and a hot dinner. Day 3 is the summit: moss forest, bamboo forest and the exposed dinosaur-spine ridges up to the 3,046m marker, then back to the hut for a second night. Day 4 descends the same trail, finishing in Sa Pa with a traditional Dao herbal bath before the night bus home.",
     highlights: [
@@ -5457,7 +5476,7 @@ export const tours: Tour[] = [
       { src: "/tours/ky-quan-san/17.webp", alt: "Trekker watching the sun above a cloud-filled valley" },
       { src: "/tours/ky-quan-san/12.webp", alt: "Trekker silhouetted on a rock at sunrise" },
       { src: "/tours/ky-quan-san/10.webp", alt: "Núi Muối hut and pond below the rocky ridge" },
-      { src: "/tours/ky-quan-san/8.webp", alt: "Frosted grass on a ridge under a clear sky" },
+      { src: "/tours/ky-quan-san/8.webp", alt: "Rime ice coating dwarf bamboo on a Ky Quan San ridge under a clear winter sky" },
       { src: "/tours/ky-quan-san/11.webp", alt: "Trekker sitting at a lookout as the sun rises over the clouds" },
       { src: "/tours/ky-quan-san/14.webp", alt: "Resting on the ridge at golden hour above the clouds" },
       { src: "/tours/ky-quan-san/13.webp", alt: "Sunrise glow over layered mountain ridges" },
@@ -5600,7 +5619,7 @@ export const tours: Tour[] = [
     faqs: [
       ...KQS_FAQS,
       { q: "Is the sleeper bus included?", a: "Yes — on the 4D3N, the premium sleeper bus between Hanoi and Sa Pa (outbound on Day 1, return on Day 4) is included. If you are already in Sa Pa, take the Only Trekking version instead." },
-      { q: "How many people are needed for the tour to run?", a: "The tour departs with a minimum of 4 guests. If you book alone or in a smaller group, we'll confirm your date once the group reaches 4." },
+      { q: "How many people are needed for the tour to run?", a: "Private groups of 4 to 12 can book their own date. If you are 1–3 people, you join one of our fixed departures (see the dates above), and we confirm the date once that departure reaches 4 guests." },
       ...DEFAULT_FAQS.slice(4),
     ],
   },
@@ -5617,6 +5636,8 @@ export const tours: Tour[] = [
     priceUSD:    161,
     priceVND:    4200000,
     hidePrice:   true,
+    seoTitle:       "Ky Quan San Trek (Bach Moc Luong Tu): 3 Days from Sa Pa",
+    seoDescription: "3-day Ky Quan San trek from Sa Pa to Vietnam's 4th-highest peak (3,046m): two nights at Núi Muối hut, guide, porter, meals, insurance and border registration.",
     tagline:     "Three days from Sa Pa to Vietnam's fourth-highest peak (Bạch Mộc Lương Tử, 3,046m) — two nights at the Núi Muối hut and a Dao herbal bath on the way home.",
     description: "The trekking-only version of Ky Quan San, for travellers already in Sa Pa. Known to trekkers as Bạch Mộc Lương Tử, the 3,046m peak on the Lào Cai–Lai Châu border is the fourth-highest in Vietnam. Day 1 climbs from the Ky Quan San trailhead (1,136m) through cardamom and bamboo forest to the Núi Muối hut at around 2,100m for sunset and a hot dinner. Day 2 is the summit: moss forest, bamboo forest and the exposed dinosaur-spine ridges up to the 3,046m marker, then back to the hut. Day 3 descends the same trail to Sa Pa, with a Dao herbal bath and dinner before an optional night bus to Hanoi (not included).",
     highlights: [
@@ -5665,7 +5686,7 @@ export const tours: Tour[] = [
       { src: "/tours/ky-quan-san/17.webp", alt: "Trekker watching the sun above a cloud-filled valley" },
       { src: "/tours/ky-quan-san/12.webp", alt: "Trekker silhouetted on a rock at sunrise" },
       { src: "/tours/ky-quan-san/10.webp", alt: "Núi Muối hut and pond below the rocky ridge" },
-      { src: "/tours/ky-quan-san/8.webp", alt: "Frosted grass on a ridge under a clear sky" },
+      { src: "/tours/ky-quan-san/8.webp", alt: "Rime ice coating dwarf bamboo on a Ky Quan San ridge under a clear winter sky" },
       { src: "/tours/ky-quan-san/11.webp", alt: "Trekker sitting at a lookout as the sun rises over the clouds" },
       { src: "/tours/ky-quan-san/14.webp", alt: "Resting on the ridge at golden hour above the clouds" },
       { src: "/tours/ky-quan-san/13.webp", alt: "Sunrise glow over layered mountain ridges" },
@@ -5788,7 +5809,7 @@ export const tours: Tour[] = [
       ...KQS_FAQS,
       { q: "Can I get the sleeper bus back to Hanoi?", a: "The Only Trekking price does not include the sleeper bus to Hanoi. Buses leave Sa Pa in the late evening, so after the Dao herbal bath and dinner you can still take the 23:00 service — or stay another night in Sa Pa." },
       { q: "What makes this different from the Ky Quan San 4D3N?", a: "The 4D3N adds Day 1 in Sa Pa's valleys (Y Linh Hồ, Lao Chải, Tả Van and Giáy culture) and includes the Hanoi ↔ Sa Pa sleeper bus. The mountain trekking is identical. If you are already in Sa Pa, the Only Trekking version is the right choice." },
-      { q: "How many people are needed for the tour to run?", a: "The tour departs with a minimum of 4 guests. If you book alone or in a smaller group, we'll confirm your date once the group reaches 4." },
+      { q: "How many people are needed for the tour to run?", a: "Private groups of 4 to 12 can book their own date. If you are 1–3 people, you join one of our fixed departures (see the dates above), and we confirm the date once that departure reaches 4 guests." },
       ...DEFAULT_FAQS.slice(4),
     ],
   },

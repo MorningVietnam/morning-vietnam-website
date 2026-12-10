@@ -128,9 +128,108 @@ const ctaPriceVND  = tour.durationOptions ? (tour.durationOptions[0] as any).pri
 const ctaWaText    = tour.durationOptions ? tour.durationOptions[0].waText : '';
 const firstOptionId  = tour.durationOptions?.[0]?.id ?? '';
 const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOptionId ? `&option=${firstOptionId}` : ''}`;
+
+// ── SEO / GEO ─────────────────────────────────────────────────────────────
+// Title/description riêng nếu tour có khai báo seoTitle/seoDescription,
+// không thì giữ như cũ (tên tour + tagline).
+const seoTitle: string       = (tour as any).seoTitle || tour.name;
+const seoDescription: string = (tour as any).seoDescription || tour.tagline;
+const relatedGuides: { href: string; title: string; desc?: string }[] = (tour as any).relatedGuides || [];
+
+// Khối đánh giá (4.9/5 · 32 reviews) hiện là nội dung MẪU và đang bị ẩn bằng CSS.
+// Không render vào HTML nữa: Google và AI vẫn đọc được chữ bị ẩn và có thể trích
+// nhầm điểm đánh giá không có thật. Bật lại (true) chỉ khi đã thay bằng review thật.
+const SHOW_REVIEWS = false;
+
+// "More journeys": ưu tiên tour gần nhất với tour đang xem — leo đỉnh gợi ý leo đỉnh,
+// rồi cùng nhóm (tags), rồi cùng vùng. Bỏ các phiên bản của chính tour này, và mỗi
+// "họ" tour (vd Fansipan 2N1Đ / 3N2Đ) chỉ hiện 1 thẻ.
+const variantSlugs = new Set(((tour as any).variants || []).map((v: any) => v.slug));
+const tourTags: string[] = (tour as any).tags || [];
+const hasSummit = (t: any) => !!t.routeMarkers?.summit;
+const familyKey = (t: any) =>
+  t.variants && t.variants.length ? t.variants.map((v: any) => v.slug).sort().join('|') : t.slug;
+const seenFamilies = new Set<string>();
+const relatedTours = tours
+  .filter((t: any) => t.slug !== tour.slug && !t.comingSoon && !variantSlugs.has(t.slug))
+  .map((t: any, i: number) => ({
+    t,
+    i,
+    score: (hasSummit(t) && hasSummit(tour) ? 4 : 0)
+      + ((t.tags || []).filter((x: string) => tourTags.includes(x)).length * 2)
+      + (t.region === tour.region ? 1 : 0),
+  }))
+  .sort((a, b) => b.score - a.score || a.i - b.i)
+  .filter(({ t }) => {
+    const k = familyKey(t);
+    if (seenFamilies.has(k)) return false;
+    seenFamilies.add(k);
+    return true;
+  })
+  .slice(0, 3)
+  .map((x) => x.t);
+
+// Structured data (JSON-LD): giúp Google + AI hiểu đây là tour gì, ai tổ chức,
+// lịch trình từng ngày và câu hỏi thường gặp. Chỉ đánh dấu những gì HIỆN trên trang
+// → tour đang ẩn giá (hidePrice) thì không khai báo giá trong schema.
+const SITE = 'https://morningvietnam.co';
+const pageUrl = `${SITE}/tours/${tour.slug}`;
+const allTierPrices: number[] = ((tour.durationOptions as any[]) || [])
+  .flatMap((o: any) => (o.paxTiers || []).map((p: any) => p.price).concat(o.price ?? []))
+  .filter((p: any) => typeof p === 'number');
+const showOffer = !(tour as any).hidePrice && allTierPrices.length > 0;
+const tripSchema = {
+  "@context": "https://schema.org",
+  "@type": "TouristTrip",
+  "name": seoTitle,
+  "description": tour.description,
+  "url": pageUrl,
+  "image": galleryItems.slice(0, 6).map((g: any) => new URL(g.src, SITE).toString()),
+  "touristType": tourTags.includes('hiking') ? ["Trekkers", "Hikers"] : undefined,
+  "provider": { "@type": "TravelAgency", "name": "Morning Vietnam", "url": SITE },
+  "itinerary": itineraryDays && itineraryDays.length > 0 ? {
+    "@type": "ItemList",
+    "itemListElement": itineraryDays.map((d: any, i: number) => ({
+      "@type": "ListItem",
+      "position": i + 1,
+      "name": d.title,
+    })),
+  } : undefined,
+  "offers": showOffer ? {
+    "@type": "AggregateOffer",
+    "priceCurrency": "USD",
+    "lowPrice": Math.min(...allTierPrices),
+    "highPrice": Math.max(...allTierPrices),
+    "url": pageUrl,
+  } : undefined,
+};
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",  "item": `${SITE}/` },
+    { "@type": "ListItem", "position": 2, "name": "Tours", "item": `${SITE}/tours` },
+    { "@type": "ListItem", "position": 3, "name": tour.name, "item": pageUrl },
+  ],
+};
+const faqSchema = faqs && faqs.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f: any) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a },
+  })),
+} : null;
 ---
 
-<BaseLayout title={tour.name} description={tour.tagline} navTheme="on-cyan">
+<BaseLayout
+  title={seoTitle}
+  description={seoDescription}
+  ogImage={tour.image}
+  noBrandSuffix={!!(tour as any).seoTitle}
+  navTheme="on-cyan"
+>
 
   <!-- ═══ S1 · b-product (split hero) ════════════════════════════ -->
   <section class="td-product page-offset">
@@ -1520,7 +1619,8 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
     </section>
   )}
 
-  <!-- ═══ S7 · b-reviews ════════════════════════════════════════ -->
+  <!-- ═══ S7 · b-reviews (tắt — xem SHOW_REVIEWS ở đầu file) ═══════ -->
+  {SHOW_REVIEWS && (
   <section class="td-reviews">
     <div class="td-reviews__inner">
       <div class="td-reviews__left">
@@ -1554,6 +1654,7 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
       </div>
     </div>
   </section>
+  )}
 
   <!-- ═══ S8 · b-cta (full-bleed quote) ═════════════════════════ -->
   <section class="td-cta">
@@ -1600,6 +1701,19 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
         <p class="section-label">FAQ</p>
         <h2 class="td-faq__heading">Questions, answered.</h2>
         <p class="td-faq__sub">Can't find what you're looking for? <a href="https://wa.me/84961836611" target="_blank" rel="noopener">WhatsApp us</a>.</p>
+        {relatedGuides.length > 0 && (
+          <div class="td-faq__guides">
+            <p class="td-faq__guides-label">Read before you go</p>
+            <ul class="td-faq__guides-list">
+              {relatedGuides.map((g) => (
+                <li>
+                  <a href={g.href}>{g.title}</a>
+                  {g.desc && <span>{g.desc}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
       <div class="td-faq__right">
         {(faqs || []).map((f: any) => (
@@ -1618,9 +1732,7 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
       <p class="section-label">More journeys</p>
       <h2 class="td-related__heading">If this resonates,<br/>you'll love these too.</h2>
       <div class="td-related__grid">
-        {tours
-          .filter((t: any) => t.slug !== tour.slug && !t.comingSoon)
-          .slice(0, 3)
+        {relatedTours
           .map((other: any) => (
             <a href={`/tours/${other.slug}`} class="td-related__card">
               <div class="td-related__card-image">
@@ -1658,6 +1770,10 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
       </div>
     </div>
   )}
+  <!-- Structured data cho Google + AI (xem giải thích ở phần frontmatter) -->
+  <script type="application/ld+json" set:html={JSON.stringify(tripSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 </BaseLayout>
 
 <style>
@@ -3213,6 +3329,20 @@ const ctaContactLink = `/contact?tour=${encodeURIComponent(tour.name)}${firstOpt
 
   .td-faq__sub { font-size: 15px; color: var(--color-nordic); opacity: 0.7; }
   .td-faq__sub a { color: var(--color-java); font-weight: 600; text-decoration: underline; }
+
+  .td-faq__guides { margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(4,51,65,0.15); }
+  .td-faq__guides-label {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--color-java); margin: 0 0 12px;
+  }
+  .td-faq__guides-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .td-faq__guides-list a {
+    font-family: var(--font-heading); font-size: 16px; font-weight: 700; line-height: 1.35;
+    color: var(--color-nordic); text-decoration: underline; text-decoration-color: var(--color-java);
+    text-underline-offset: 3px;
+  }
+  .td-faq__guides-list a:hover { color: var(--color-java); }
+  .td-faq__guides-list span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--color-nordic); opacity: 0.7; }
 
   .td-faq__item {
     border-bottom: 1px solid rgba(4,51,65,0.15);

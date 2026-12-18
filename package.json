@@ -7,10 +7,12 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/make-gallery-thumbs.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "optimize-images": "node scripts/optimize-tour-images.mjs"
+    "optimize-images": "node scripts/optimize-tour-images.mjs",
+    "thumbs": "node scripts/make-gallery-thumbs.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.6",

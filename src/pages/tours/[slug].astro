@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NotifyPopup from '../../components/NotifyPopup.astro';
 import { tours } from '../../data/tours.ts';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 export function getStaticPaths() {
   return tours.map(tour => ({ params: { slug: tour.slug }, props: { tour } }));
@@ -16,6 +18,14 @@ if (tour.comingSoon) {
 const galleryItems = tour.gallery && tour.gallery.length > 0
   ? tour.gallery
   : [{ src: tour.image, alt: tour.name }];
+
+// Ô thumbnail chỉ 80×80 → dùng bản nhỏ 160px trong public/thumbs (sinh bởi
+// scripts/make-gallery-thumbs.mjs). Chưa có thumb thì dùng ảnh gốc như cũ.
+const thumbOf = (src: string): string => {
+  if (!src || !src.startsWith('/tours/')) return src;
+  const thumb = '/thumbs' + src.replace(/\.(webp|jpe?g|png)$/i, '.webp');
+  return existsSync(join(process.cwd(), 'public', thumb)) ? thumb : src;
+};
 
 const hasDurationOptions = tour.durationOptions && tour.durationOptions.length >= 1;
 const selectorMode: string = (tour as any).selectorMode ?? 'pickup-vehicle';
@@ -265,7 +275,7 @@ const faqSchema = faqs && faqs.length > 0 ? {
                   data-alt={g.alt}
                   aria-label={`Image ${i + 1}`}
                 >
-                  <img src={g.src} alt={g.alt} loading="lazy" />
+                  <img src={thumbOf(g.src)} alt={g.alt} loading="lazy" decoding="async" width="80" height="80" />
                 </button>
               ))}
             </div>
@@ -4518,14 +4528,19 @@ const faqSchema = faqs && faqs.length > 0 ? {
     let timer: ReturnType<typeof setInterval> | null = null;
     let isTransitioning = false;
 
-    // Preload toàn bộ gallery (chạy sau khi page idle) để swap không trắng ảnh
-    function preloadAll() {
-      sources.forEach(s => { const i = new Image(); i.src = s.src; });
+    // Chỉ tải trước ảnh KẾ TIẾP (không tải cả gallery một lúc) để swap không trắng ảnh
+    // mà trang vẫn nhẹ trên 4G. Trước đây preload toàn bộ → trang tour ~6 MB.
+    const preloaded = new Set<string>();
+    function preloadNext(idx: number) {
+      const s = sources[((idx % sources.length) + sources.length) % sources.length];
+      if (!s || preloaded.has(s.src)) return;
+      preloaded.add(s.src);
+      const i = new Image(); i.src = s.src;
     }
     if ('requestIdleCallback' in window) {
-      (window as any).requestIdleCallback(preloadAll, { timeout: 2000 });
+      (window as any).requestIdleCallback(() => preloadNext(1), { timeout: 3000 });
     } else {
-      setTimeout(preloadAll, 800);
+      setTimeout(() => preloadNext(1), 1500);
     }
 
     function showSlide(idx: number) {
@@ -4547,6 +4562,7 @@ const faqSchema = faqs && faqs.length > 0 ? {
           nextLayer = tmp;
           current = next;
           isTransitioning = false;
+          preloadNext(next + 1);
         }, 600); // khớp transition 0.6s
       };
 

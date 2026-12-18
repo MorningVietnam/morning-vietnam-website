@@ -48,6 +48,7 @@ export default defineConfig({
           'central-vietnam',
           'central-highlands',
           'mekong-delta',
+          'south-vietnam', // trang chuyển hướng (noindex) → không đưa vào sitemap
         ];
         if (comingSoonSlugs.some(s => path === `/tours/${s}` || path === `/tours/${s}/`)) {
           return false;

@@ -1,0 +1,78 @@
+---
+/**
+ * Khối CTA giữa bài → nhắn WhatsApp Morning Vietnam (tin nhắn soạn sẵn).
+ * Dùng cho tuyến bài visa Pakistan / UAE / Trung Đông: không có trang bán hàng,
+ * mọi lead đi thẳng về WhatsApp để team check hồ sơ case by case.
+ */
+interface Props {
+  headline: string;
+  body: string;
+  /** Tin nhắn soạn sẵn khi khách bấm nút */
+  message?: string;
+  ctaLabel?: string;
+  /** Dòng nhỏ dưới nút (tin cậy / điều kiện) */
+  note?: string;
+}
+const {
+  headline,
+  body,
+  message = "Hi Morning Vietnam, I hold a Pakistani passport and I'd like to plan a Vietnam trip with visa support.",
+  ctaLabel = 'Check my case on WhatsApp',
+  note = 'Licensed international tour operator · Licence 01-3135/2026/CDLQGVN-GP LHQT',
+} = Astro.props;
+const href = `https://wa.me/84961836611?text=${encodeURIComponent(message)}`;
+---
+
+<aside class="wa-cta">
+  <p class="wa-cta__eyebrow">Talk to a real person</p>
+  <p class="wa-cta__headline">{headline}</p>
+  <p class="wa-cta__body">{body}</p>
+  <a class="wa-cta__btn" href={href} target="_blank" rel="noopener">{ctaLabel} →</a>
+  {note && <p class="wa-cta__note">{note}</p>}
+</aside>
+
+<style>
+  .wa-cta {
+    margin: 40px 0;
+    padding: 28px 32px;
+    border-radius: 20px;
+    background: var(--color-light-cyan);
+    border: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wa-cta__eyebrow {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-java);
+  }
+  .wa-cta__headline {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-nordic);
+  }
+  .wa-cta__body { margin: 0; font-size: 16px; line-height: 1.6; color: var(--color-nordic); }
+  .wa-cta__btn {
+    align-self: flex-start;
+    margin-top: 6px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--color-sorbus);
+    color: var(--color-white);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .wa-cta__btn:hover { background: var(--color-accent-dark); }
+  .wa-cta__note { margin: 4px 0 0; font-size: 13px; color: var(--color-nordic); opacity: 0.65; }
+  @media (max-width: 600px) {
+    .wa-cta { padding: 22px 20px; }
+    .wa-cta__btn { align-self: stretch; text-align: center; }
+  }
+</style>

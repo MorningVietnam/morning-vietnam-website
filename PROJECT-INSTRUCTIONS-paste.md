@@ -24,7 +24,7 @@ trang ở `src/pages/`; khối tái dùng ở `src/components/`; khung chung ở
 đạo; cam Sorbus #ea6739 CHỈ cho nút CTA. Font heading Commissioner, body Google Sans.
 
 **Brand voice (giữ nhất quán nội dung EN):** tagline "Vietnam deeper. Horizons
-wider." Định vị: nhóm tối đa 8 người; "local hosts" chứ không phải "tour guides";
+wider." Định vị: nhóm nhỏ tối đa 12 người, toàn Việt Nam, thiết kế riêng; "local hosts" chứ không phải "tour guides";
 signature "Unlock challenge" (luôn nhấn). Tone ấm, thật, phiêu
 lưu — "from strangers to family". Tránh giọng tour công nghiệp.
 

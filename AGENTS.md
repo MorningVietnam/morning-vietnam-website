@@ -107,8 +107,11 @@ trong `global.css`.
 ## 5. Brand voice & định vị (giữ nhất quán mọi nội dung EN)
 
 - **Tagline:** *"Vietnam deeper. Horizons wider."*
-- **3 trụ định vị:**
-  - Small group — **tối đa 8 người**, không gộp nhóm.
+- **Trụ định vị (cập nhật 12/2026):**
+  - Small group — **nhóm nhỏ, tối đa 12 người**, không gộp nhóm (đã bỏ "max 8" từ 12/2026 — không dùng lại). Có cả tour private.
+  - **Toàn Việt Nam**, không chỉ miền Bắc — tránh câu "North Vietnam only" ở nội dung chung.
+  - **Văn hoá bản địa cao + vận động thể chất cao** (trekking, xe máy, e-bike, homestay).
+  - **Thiết kế riêng (tailor-made)** theo nhu cầu khách, tối ưu theo nhịp cảm xúc của hành trình và ngân sách.
   - **Local hosts, không phải "tour guides"** — ngôn ngữ phải phản ánh điều này.
   - **"Unlock challenge"** — format signature, team challenge tại các khoảnh khắc
     văn hoá. Đây là điểm khác biệt cốt lõi, luôn nhấn.
@@ -198,7 +201,7 @@ src/styles/variables.css, không hardcode màu/font/spacing. Teal Java #1da0a0 c
 đạo; cam Sorbus #ea6739 CHỈ cho nút CTA. Font heading Commissioner, body Google Sans.
 
 Brand voice (giữ nhất quán nội dung EN): tagline "Vietnam deeper. Horizons
-wider." Định vị: nhóm tối đa 8 người; "local hosts" chứ không phải "tour guides";
+wider." Định vị: nhóm nhỏ tối đa 12 người, toàn Việt Nam, thiết kế riêng; "local hosts" chứ không phải "tour guides";
 signature "Unlock challenge" (luôn nhấn). Tone ấm, thật, phiêu
 lưu — "from strangers to family". Tránh giọng tour công nghiệp.
 

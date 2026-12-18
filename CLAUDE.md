@@ -107,8 +107,11 @@ trong `global.css`.
 ## 5. Brand voice & định vị (giữ nhất quán mọi nội dung EN)
 
 - **Tagline:** *"Vietnam deeper. Horizons wider."*
-- **3 trụ định vị:**
-  - Small group — **tối đa 8 người**, không gộp nhóm.
+- **Trụ định vị (cập nhật 12/2026):**
+  - Small group — **nhóm nhỏ, tối đa 12 người**, không gộp nhóm (đã bỏ "max 8" từ 12/2026 — không dùng lại). Có cả tour private.
+  - **Toàn Việt Nam**, không chỉ miền Bắc — tránh câu "North Vietnam only" ở nội dung chung.
+  - **Văn hoá bản địa cao + vận động thể chất cao** (trekking, xe máy, e-bike, homestay).
+  - **Thiết kế riêng (tailor-made)** theo nhu cầu khách, tối ưu theo nhịp cảm xúc của hành trình và ngân sách.
   - **Local hosts, không phải "tour guides"** — ngôn ngữ phải phản ánh điều này.
   - **"Unlock challenge"** — format signature, team challenge tại các khoảnh khắc
     văn hoá. Đây là điểm khác biệt cốt lõi, luôn nhấn.

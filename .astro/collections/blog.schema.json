@@ -82,6 +82,9 @@
     "relatedTourSlug": {
       "type": "string"
     },
+    "whatsappText": {
+      "type": "string"
+    },
     "featured": {
       "default": false,
       "type": "boolean"

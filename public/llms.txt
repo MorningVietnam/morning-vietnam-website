@@ -1,6 +1,6 @@
 # Morning Vietnam
 
-> Morning Vietnam is a licensed inbound tour operator running small-group (max 8) experiential tours across North Vietnam from a Hanoi hub - trekking, real local immersion, and signature "Unlock" team challenges. We serve English, French, and German travelers. Tagline: "Vietnam deeper. Horizons wider."
+> Morning Vietnam is a licensed inbound tour operator based in Hanoi (international travel license 01-3135/2026/CDLQGVN-GP LHQT). We design small-group (max 12, never joined with other groups) and private, tailor-made tours across Vietnam, led by local hosts rather than scripted tour guides. Trips are high on local culture and physical activity (trekking, motorbike and e-bike routes, village homestays) and are shaped around each traveller's needs, the emotional pacing of the journey and their budget. Signature format: the "Unlock" challenge, team challenges set at real cultural moments. We serve English, French, and German travelers. Tagline: "Vietnam deeper. Horizons wider." Contact: good@morningvietnam.co, WhatsApp +84 961 836 611.
 
 ## Guides (Journal)
 - [Trekking Vietnam's Highest Peaks: a First-Timer's Guide](https://morningvietnam.co/blog/trekking-northwest-vietnam-highest-peaks): All 15 of Vietnam's peaks above 2,800m are in the northwest, near Sa Pa and Lai Chau. Fansipan is highest at 3,143m; Putaleng 3,049m and Ky Quan San (Bach Moc Luong Tu) 3,046m follow. Covers difficulty grading, how to reach each region, and what a guided trek costs.
@@ -13,16 +13,30 @@
 - [All guides](https://morningvietnam.co/blog)
 
 ## Tours
-- [All tours](https://morningvietnam.co/tours)
+- [All tours](https://morningvietnam.co/tours): small-group and private tours across Vietnam.
+- [Hiking & trekking tours](https://morningvietnam.co/tours/hiking-trekking)
+- [Sa Pa & Lai Chau tours](https://morningvietnam.co/tours/sapa-lai-chau)
+- [Multi-activity tours](https://morningvietnam.co/tours/multi-activity)
+- [Grand Journeys (private, multi-week)](https://morningvietnam.co/tours/grand-journeys)
+- [Fansipan 3D2N from Hanoi](https://morningvietnam.co/tours/fansipan-3d2n): village trek near Sa Pa, a 2,800m wilderness camp on the Tram Ton route, and the 3,143m summit at dawn.
 - [Fansipan - Trekking](https://morningvietnam.co/tours/fansipan-trekking): 2 days 1 night from Sa Pa to the 3,143m summit.
+- [Putaleng 3D2N from Hanoi](https://morningvietnam.co/tours/putaleng-3d2n): Putaleng (3,049m), Vietnam's third-highest peak, via old-growth forest, finishing with a Red Dao herbal bath.
 - [Putaleng - Trekking](https://morningvietnam.co/tours/putaleng-trekking): 2 days 1 night from Sa Pa through the rhododendron forest to 3,049m.
 - [Ky Quan San - Trekking](https://morningvietnam.co/tours/ky-quan-san-trekking): 3 days 2 nights from Sa Pa to the 3,046m summit of Ky Quan San (Bach Moc Luong Tu), two nights at the Nui Muoi hut (~2,100m), about 28 km out and back. Guide, porter, meals and travel insurance included; foreign trekkers need only their original passport, Morning Vietnam handles border-area registration. Private groups 4-12, or join a fixed departure. Departures October-April.
 - [Ky Quan San 4D3N from Hanoi](https://morningvietnam.co/tours/ky-quan-san-4d3n): The same trek plus a first day in Sa Pa's valleys (Y Linh Ho, Lao Chai, Ta Van) and the Hanoi-Sa Pa sleeper bus both ways.
+- [Hoang Lien Old-Growth Forest Trek](https://morningvietnam.co/tours/hoang-lien-old-growth-forest-trek): 1-day hike in Hoang Lien National Park, 30 minutes from Sa Pa.
+- [Sa Pa Trekking Classic](https://morningvietnam.co/tours/sapa-trekking-classic): 2 days through the Muong Hoa valley with a Black H'Mong homestay in Ta Van.
+- [Sa Pa - Nam Cang](https://morningvietnam.co/tours/sapa-nam-cang): trek through rice terraces to a Red Dao village 30km south of Sa Pa; 1 or 2 days.
+- [Into Nam Luc Waterfall](https://morningvietnam.co/tours/into-nam-luc): 1-day jungle trek from Sa Pa to an untouched waterfall in Lai Chau.
+- [Sa Pa - Lai Chau](https://morningvietnam.co/tours/sa-pa-lai-chau): Hanoi-Sa Pa by sleeper bus, then villages, a jungle trek and a glass bridge in Lai Chau; 1 to 3 days.
+- [Unlock Lai Chau](https://morningvietnam.co/tours/unlock-lai-chau): 2 days from Hanoi straight to Lai Chau, skipping Sa Pa, with an Unlock challenge.
 - [Lai Chau Loop](https://morningvietnam.co/tours/lai-chau-loop): 3-day motorbike loop through Lai Chau and Dien Bien - Tua Chua stone plateau, Muong Lay on the Da River, and a boat crossing of the Da River lake.
-- [Sa Pa - Lai Chau](https://morningvietnam.co/tours/sa-pa-lai-chau)
-- [Sa Pa - Nam Cang](https://morningvietnam.co/tours/sapa-nam-cang)
-- [Sa Pa Trekking Classic](https://morningvietnam.co/tours/sapa-trekking-classic)
-- [Unlock Mai Chau](https://morningvietnam.co/tours/unlock-mai-chau)
+- [Unlock Mai Chau](https://morningvietnam.co/tours/unlock-mai-chau): rice terraces, White Thai families and the Unlock challenge; 1 to 3 days.
+- [Mai - Moc in 1 Trip](https://morningvietnam.co/tours/mai-moc-in-1-trip): 3 days from Mai Chau to Moc Chau, White Thai and Hmong villages.
+- [Mai Chau to Ha Giang: Cycle & Trek](https://morningvietnam.co/tours/mai-chau-ha-giang-10d9n): 10 days, e-bikes through Mai Chau and Pu Luong, then trekking in Ha Giang to the Dong Van Karst Plateau.
+- [Ho Chi Minh: A Life](https://morningvietnam.co/tours/ho-chi-minh-a-life): 1 or 2 days from Hanoi following Ho Chi Minh's life, from Ba Dinh Square to a wartime base in Ba Vi forest.
+- [Vietnam's Easternmost Point (Mui Doi)](https://morningvietnam.co/tours/mui-doi-first-sunrise): 2-day coastal trek and beach camp in central Vietnam to watch the mainland's first sunrise.
+- [Vietnam Heritage & Premium, 21 days](https://morningvietnam.co/tours/vietnam-heritage-luxury-21d20n): private journey from Da Nang, Hoi An and Hue to Sa Pa, Ninh Binh, Lan Ha Bay, the Mekong Delta and Phu Quoc.
 
 ## About
 - [About Morning Vietnam](https://morningvietnam.co/explore/about)

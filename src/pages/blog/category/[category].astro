@@ -21,7 +21,7 @@ const posts = allPosts
 
 <BaseLayout
   title={`${cat.label} — Journal`}
-  description={cat.description}
+  description={cat.seoDescription ?? cat.description}
   navTheme="on-white"
 >
   <section class="blog-cat">

@@ -181,12 +181,12 @@ const showOffer = !(tour as any).hidePrice && allTierPrices.length > 0;
 const tripSchema = {
   "@context": "https://schema.org",
   "@type": "TouristTrip",
-  "name": seoTitle,
+  "name": tour.name,
   "description": tour.description,
   "url": pageUrl,
   "image": galleryItems.slice(0, 6).map((g: any) => new URL(g.src, SITE).toString()),
   "touristType": tourTags.includes('hiking') ? ["Trekkers", "Hikers"] : undefined,
-  "provider": { "@type": "TravelAgency", "name": "Morning Vietnam", "url": SITE },
+  "provider": { "@type": "TravelAgency", "@id": `${SITE}/#organization`, "name": "Morning Vietnam", "url": SITE },
   "itinerary": itineraryDays && itineraryDays.length > 0 ? {
     "@type": "ItemList",
     "itemListElement": itineraryDays.map((d: any, i: number) => ({
@@ -1514,7 +1514,7 @@ const faqSchema = faqs && faqs.length > 0 ? {
     <div class="td-welcome__inner">
       <div class="td-welcome__cols">
         <div class="td-welcome__photo">
-          <img src="/welcome-gift.png" alt="Morning Vietnam welcome pack" />
+          <img src="/welcome-gift.webp" alt="Morning Vietnam welcome pack" width="900" height="1200" loading="lazy" decoding="async" />
         </div>
         <div class="td-welcome__text">
           <p class="section-label">Your welcome pack</p>

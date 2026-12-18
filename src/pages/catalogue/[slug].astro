@@ -21,7 +21,7 @@ const flipVars = isPortfolio
 
 <BaseLayout
   title={`${cat.title} — Catalogue`}
-  description={`${cat.title} destination brochure for travel partners.`}
+  description={`${cat.title}: ${cat.tagline} Partner brochure from Morning Vietnam, a licensed Vietnam inbound operator.`}
   navTheme="on-nordic"
 >
   <!-- Hero banner (giống trang /catalogue) -->
@@ -53,7 +53,7 @@ const flipVars = isPortfolio
         </a>
         <div class="flip-bar__title">
           <span class="flip-bar__region">{cat.region}</span>
-          <h1>{cat.title}</h1>
+          <p class="flip-bar__name">{cat.title}</p>
         </div>
         <div class="flip-bar__spacer" aria-hidden="true"></div>
       </div>
@@ -379,7 +379,9 @@ const flipVars = isPortfolio
     color: var(--fa-region);
     margin-bottom: 4px;
   }
-  .flip-bar__title h1 {
+  /* Trước là <h1> (trùng H1 với hero) → đổi thành <p>, giữ nguyên màu chữ cũ của h1 */
+  .flip-bar__title .flip-bar__name {
+    color: var(--color-nordic);
     font-family: var(--font-heading);
     font-size: clamp(18px, 2.4vw, 24px);
     font-weight: 700;
@@ -654,7 +656,7 @@ const flipVars = isPortfolio
       justify-content: center;
     }
     .flip-stage { padding: 12px 8px; min-height: 60vh; }
-    .flip-bar__title h1 { font-size: 16px; }
+    .flip-bar__title .flip-bar__name { font-size: 16px; }
     /* Mobile: flipbook chuyển sang single page → bìa cuối chiếm full.
        Overlay phủ toàn bộ với nền teal đậm bán trong để user vẫn thấy
        trang sau lưng, không che hoàn toàn. */

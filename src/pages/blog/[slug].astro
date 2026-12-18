@@ -8,7 +8,9 @@ import { BLOG_CATEGORIES } from '../../data/blog-categories';
 import { tours } from '../../data/tours';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  // Bản nháp (draft: true) chỉ xem được khi chạy `npm run dev` để duyệt bài;
+  // bản build lên web thật vẫn bỏ qua hoàn toàn → không lộ, không vào sitemap.
+  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
   return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
 }
 
@@ -229,9 +231,17 @@ const morePosts = allPosts
 
   {/* Thanh CTA dính: hiện sau khi cuộn ~25% bài, có thể đóng.
       Nếu bài khai báo relatedTourSlug thì dẫn thẳng tour đó, không thì về /tours. */}
-  <StickyTourBar
-    href={post.data.relatedTourSlug ? `/tours/${post.data.relatedTourSlug}` : '/tours'}
-  />
+  {post.data.whatsappText ? (
+    <StickyTourBar
+      href={`https://wa.me/84961836611?text=${encodeURIComponent(post.data.whatsappText)}`}
+      text="Planning Vietnam from Pakistan or the Gulf? Message us — we'll check your visa case and plan the trip."
+      ctaLabel="WhatsApp us"
+    />
+  ) : (
+    <StickyTourBar
+      href={post.data.relatedTourSlug ? `/tours/${post.data.relatedTourSlug}` : '/tours'}
+    />
+  )}
 </BaseLayout>
 
 <style>

@@ -7,6 +7,7 @@ interface Props {
   resolution?: string;
   filename?: string;
   direction?: string;
+  folder?: string;
 }
 const {
   src = '',
@@ -16,6 +17,7 @@ const {
   resolution = '1600 × 900',
   filename = 'image.jpg',
   direction = 'Add image direction here',
+  folder = 'rice-harvest-sapa',
 } = Astro.props;
 const hasImage = src && src.length > 0;
 ---
@@ -28,7 +30,7 @@ const hasImage = src && src.length > 0;
       <span class="photo-ph__icon">📷</span>
       <span class="photo-ph__label">Photo needed</span>
       <span class="photo-ph__spec">Resolution: <strong>{resolution}</strong> · Aspect {aspect}</span>
-      <span class="photo-ph__file">public/blog/rice-harvest-sapa/{filename}</span>
+      <span class="photo-ph__file">public/blog/{folder}/{filename}</span>
       <span class="photo-ph__direction">{direction}</span>
     </div>
   )}

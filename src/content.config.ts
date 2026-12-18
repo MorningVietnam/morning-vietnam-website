@@ -23,6 +23,9 @@ const blog = defineCollection({
     // FAQ dùng để sinh FAQPage schema (Google rich result + AI dễ trích Q&A).
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
     relatedTourSlug: z.string().optional(),
+    // Nếu có: thanh CTA dính đáy bài dẫn thẳng sang WhatsApp với tin nhắn soạn sẵn này
+    // (dùng cho tuyến bài visa Pakistan / Trung Đông).
+    whatsappText: z.string().optional(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),

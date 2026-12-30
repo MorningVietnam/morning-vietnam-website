@@ -317,7 +317,7 @@ const KQS_COMMON: Partial<Tour> = {
 
 const KQS_FAQS: FAQ[] = [
   { q: "Is Ky Quan San the same as Bạch Mộc Lương Tử?", a: "Yes. Ky Quan San is the local name of the mountain (French maps wrote it Ky Kouân Chan). Bạch Mộc Lương Tử is the name the trekking community gave it from around 2013, and it stuck. Same 3,046m peak, fourth-highest in Vietnam." },
-  { q: "Can foreigners climb Ky Quan San?", a: "Yes. Ky Quan San is in a border area, so every foreign trekker must carry their original passport on the trek. Morning Vietnam registers the group with the local authorities before you set off — you don't need to arrange any paperwork yourself." },
+  { q: "Can foreigners climb Ky Quan San?", a: "Yes, with a guide. The route is managed by the local authorities and climbing it on your own is not allowed. Morning Vietnam arranges the process for international guests. Carry your original passport on the trek, and message us with your dates so we can confirm the details." },
   { q: "How long is the Ky Quan San trek?", a: "About 28km over three trekking days, out and back on the same trail, with around 2,400m of total climbing. Day one is ~9km and 1,100m up to the Núi Muối hut, the summit day is ~10km with about 1,250m of ascent, and the last day is ~9km down." },
   { q: "How fit do I need to be?", a: "High fitness required. The trek is about 28km over three days, climbing from 1,136m to 3,046m, with a 6–7 hour walking day to the hut and a long summit day on steep, rocky and exposed ridgelines. No technical climbing, but this is serious mountain trekking. Gym-only fitness is not enough — regular hikers and runners will manage." },
   { q: "When do you run Ky Quan San treks?", a: "Our Ky Quan San departures run from October to April, the drier half of the year. October and November give the best odds of clear cloud-sea mornings, December and January are the coldest, and early spring brings rhododendron to the forest." },
@@ -2386,7 +2386,7 @@ export const tours: Tour[] = [
       },
       {
         day: 3,
-        title: "Day 3 — Pa Phông → Boat on Da River → Lao Chải 1 → Thác Tác Tình → Sì Thâu Chải Village   90km",
+        title: "Day 3 — Pa Phông → Boat on Da River → Lao Chải 1 → Thác Tác Tình → Sì Thâu Chải Village   125km",
         slots: [
           "07:30  Breakfast at Pa Phông · photography at the bridge",
           "09:00  Board the boat — Da River lake crossing (Điện Biên → Lai Châu)",
@@ -4096,7 +4096,7 @@ export const tours: Tour[] = [
         { icon: "tools-kitchen-2", label: "Meals", value: "Day 1: lunch + dinner · Day 2 & 3: full board" },
         { icon: "home", label: "Accommodation", value: "Day 1: Sa Pa guesthouse · Day 2: 2,800m wilderness shelter" },
         { icon: "mountain", label: "Summit", value: "Fansipan 3,143m · Roof of Indochina" },
-        { icon: "trending-up", label: "Trek", value: "~15km return · 1,700m accumulated gain" },
+        { icon: "trending-up", label: "Trek", value: "~22km return · 1,700m accumulated gain" },
         { icon: "calendar-check", label: "Duration", value: "3 days 2 nights · departs Hanoi Day 1" },
         { icon: "id", label: "Required", value: "Original passport · checked at ranger checkpoints" },
       ],
@@ -4253,7 +4253,7 @@ export const tours: Tour[] = [
       { q: "How fit do I need to be?", a: "High fitness required for Day 2 and Day 3. Day 2 is a full day's trek gaining 900m over 6km on uneven mountain trail — expect 6–8 hours of walking. Day 3 starts at 4:30am and requires another 343m of gain in the dark before the summit. No technical climbing, but this is genuine mountain trekking. Minimum age 16. People who do regular hiking or running will be comfortable. Gym-only fitness is not enough — the altitude affects everyone differently." },
       { q: "What does the camp at 2,800m look like?", a: "Basic tents on a flat ridge — sleeping bags and mats are provided. No running water at camp (we carry what we need), basic camp toilet. The altitude means the temperature drops significantly after sunset — expect 5–10°C at night even in warm seasons, below freezing in winter. The experience is the sky and the silence, not the comfort. If you're expecting a mountain hut, this is different." },
       { q: "What if the summit is clouded over?", a: "Cloud cover is part of mountain trekking in Vietnam — we cannot guarantee clear views. On cloudy summit days, the experience is still the 4:30am walk in the dark, the thinning air, and the ridge at 3,143m. We track conditions and give you an honest forecast 48 hours ahead. The trail and camp experience are unaffected by summit weather." },
-      { q: "Can I take the cable car down instead of trekking?", a: "No — the cable car only goes from the Sa Pa valley station to the summit station on the south face. The trek approaches from the north face (Trạm Tôn). You cannot exit via cable car from the trekking route. Descent is the same trail." },
+      { q: "Can I take the cable car down instead of trekking?", a: "Yes, on a private tour. The cable car down is an add-on at extra cost, so tell us when you book. On shared departures the group walks back down the Trạm Tôn trail." },
       { q: "What's the difference between this and the Fansipan Only Trekking (2D1N)?", a: "The 2D1N version skips Day 1 entirely — no valley trek, no Sa Pa guesthouse night. You start from Sa Pa in the morning, trek to camp, summit the next day, and return to Sa Pa. It's shorter and cheaper, but you miss the Mường Hoa valley section. If you're already based in Sa Pa or pressed for time, the 2D1N is the right choice." },
       { q: "Do I need a permit?", a: "Yes — since 2026, independent trekking to Fansipan is no longer permitted. A licensed guide and an official permit from Hoàng Liên Sơn National Park are mandatory. Your passport or ID is checked at forest ranger stations on the trail. Going without a permit results in a fine and being turned back. We handle all permits and guide certification as part of the tour — nothing to arrange separately." },
       { q: "What gear do I need to bring?", a: "Ankle-support waterproof hiking boots are essential — the trail is uneven and the camp is exposed and cold. Trekking poles are strongly recommended for the descent: they reduce knee load significantly on the 900m drop from summit to trailhead. Bring a layering system (moisture-wicking base, fleece, waterproof outer), a headlamp for the 4:30am summit push, grip gloves for the rocky sections near the top, and high socks to guard against leeches in the lower forest. Pack weight: aim for 5–7kg in your daypack. Camp gear (sleeping bag, mat, tent) is provided." },
@@ -4269,7 +4269,7 @@ export const tours: Tour[] = [
       label: "Advanced",
       summary: "Vietnam's tallest peak, but also its most established route — a maintained trail, ranger checkpoints, and the cable car option nearby keep this at Morning Vietnam's 'Advanced' tier, not our hardest. Still two genuine trekking days with a high-altitude overnight, right for reasonably fit walkers without technical mountain experience.",
       criteria: [
-        { id: "physical", label: "Physical demand", score: 3, summary: "6–8 hours of trekking on Day 2 gaining 900m over 6km, plus another 343m of gain before dawn on Day 3. ~15km return, ~1,700m accumulated gain across the two days. No technical climbing — a well-trodden trail, not a bushwhack." },
+        { id: "physical", label: "Physical demand", score: 3, summary: "6–8 hours of trekking on Day 2 gaining 900m over 6km, plus another 343m of gain before dawn on Day 3. ~22km return, ~1,700m accumulated gain across the two days. No technical climbing — a well-trodden trail, not a bushwhack." },
         { id: "altitude", label: "Altitude & terrain", score: 3, summary: "Summit at 3,143m and an overnight camp at 2,800m — genuinely cold overnight (often 5–10°C, below freezing in winter), but on a well-established route with rangers and infrastructure nearby, unlike a true wilderness ascent." },
         { id: "remoteness", label: "Remoteness", score: 2, summary: "Trạm Tôn is Vietnam's most established high-mountain trailhead — a ranger-patrolled route inside Hoàng Liên Sơn National Park, with the summit cable car station just over the ridge. The 2,800m camp itself has no facilities, but this is the least remote of Morning Vietnam's mountain treks." },
       ],
@@ -4431,7 +4431,7 @@ export const tours: Tour[] = [
         { icon: "tools-kitchen-2", label: "Meals", value: "Day 1: lunch + dinner · Day 2: full board" },
         { icon: "home", label: "Accommodation", value: "2,800m wilderness shelter (tent, sleeping bag, mat)" },
         { icon: "mountain", label: "Summit", value: "Fansipan 3,143m · Roof of Indochina" },
-        { icon: "trending-up", label: "Trek", value: "~15km return · 1,700m accumulated gain" },
+        { icon: "trending-up", label: "Trek", value: "~22km return · 1,700m accumulated gain" },
         { icon: "calendar-check", label: "Duration", value: "2 days 1 night · starts Sa Pa morning" },
         { icon: "id", label: "Required", value: "Original passport · checked at ranger checkpoints" },
       ],
@@ -4577,7 +4577,7 @@ export const tours: Tour[] = [
       { q: "What does the camp look like?", a: "Basic tents on a ridge at 2,800m. Sleeping bags and mats are provided (rated for mountain conditions). No running water at camp. Expect 5–10°C at night in warm months, below freezing in winter. The view is the point, not the comfort." },
       { q: "Can I pick up from Hanoi?", a: "Yes — Hanoi pickup is available at an additional cost of 450,000₫ per person. This means a sleeper bus or private transfer to Sa Pa the night before. We'll arrange the logistics when you enquire." },
       { q: "What if I want to add the valley trekking day?", a: "That's the Fansipan 3D2N tour — it adds a full Day 1 in the Mường Hoa valley (Ý Linh Hồ, Lao Chải, Tả Van) and an extra night in Sa Pa before the mountain section. Same mountain route, but with the cultural context built in." },
-      { q: "Can I take the cable car down?", a: "No — the cable car is on the south face and can only be used from the summit station to the valley station on that side. The trekking route is on the north face (Trạm Tôn). Descent is the same trail you climbed." },
+      { q: "Can I take the cable car down?", a: "Yes, on a private tour. The cable car down is an add-on at extra cost, so tell us when you book. On shared departures the group walks back down the Trạm Tôn trail." },
       { q: "Do I need a permit?", a: "Yes — since 2026, independent trekking on Fansipan is no longer permitted. A licensed guide and a national park permit from Hoàng Liên Sơn National Park are mandatory. Your passport is checked at forest ranger stations on the trail. We handle all permits and guide certification — nothing to arrange on your side. Trekking without a permit results in a fine and being turned back." },
       { q: "What gear should I bring?", a: "Ankle-support waterproof hiking boots are non-negotiable — the trail is rocky and the camp is exposed. Trekking poles reduce knee load significantly on the 900m descent and are strongly recommended. Bring a layering system (moisture-wicking base, fleece, waterproof outer), a headlamp for the 4:30am push, grip gloves for the rocky sections near the top, and high socks to guard against leeches in the lower forest. Pack weight target: 5–7kg. Sleeping bags, mats, and tents are provided at camp." },
       ...DEFAULT_FAQS.slice(2),
@@ -4592,7 +4592,7 @@ export const tours: Tour[] = [
       label: "Advanced",
       summary: "Vietnam's tallest peak, but also its most established route — a maintained trail, ranger checkpoints, and the cable car option nearby keep this at Morning Vietnam's 'Advanced' tier, not our hardest. Still two genuine trekking days with a high-altitude overnight, right for reasonably fit walkers without technical mountain experience.",
       criteria: [
-        { id: "physical", label: "Physical demand", score: 3, summary: "7–8 hours of trekking on Day 1 gaining 900m over 6km, plus another 343m of gain before dawn on Day 2. ~15km return, ~1,700m accumulated gain across the two days. No technical climbing — a well-trodden trail, not a bushwhack." },
+        { id: "physical", label: "Physical demand", score: 3, summary: "7–8 hours of trekking on Day 1 gaining 900m over 6km, plus another 343m of gain before dawn on Day 2. ~22km return, ~1,700m accumulated gain across the two days. No technical climbing — a well-trodden trail, not a bushwhack." },
         { id: "altitude", label: "Altitude & terrain", score: 3, summary: "Summit at 3,143m and an overnight camp at 2,800m — genuinely cold overnight (often 5–10°C, below freezing in winter), but on a well-established route with rangers and infrastructure nearby, unlike a true wilderness ascent." },
         { id: "remoteness", label: "Remoteness", score: 2, summary: "Trạm Tôn is Vietnam's most established high-mountain trailhead — a ranger-patrolled route inside Hoàng Liên Sơn National Park, with the summit cable car station just over the ridge. The 2,800m camp itself has no facilities, but this is the least remote of Morning Vietnam's mountain treks." },
       ],
@@ -4951,8 +4951,8 @@ export const tours: Tour[] = [
         label: 'Trailhead — Tả Lèng', desc: 'Where the trek begins, ~1,629m.'
       },
       summit: {
-        lat: 22.422901, lon: 103.603916, ele: 3067,
-        label: 'Putaleng Summit', desc: '3,067m — the roof of Lai Châu.'
+        lat: 22.422901, lon: 103.603916, ele: 3049,
+        label: 'Putaleng Summit', desc: '3,049m — the roof of Lai Châu.'
       },
       shelter: {
         lat: 22.414010, lon: 103.603200, ele: 2522,
@@ -5667,7 +5667,7 @@ export const tours: Tour[] = [
     priceVND: 4200000,
     hidePrice: true,
     seoTitle: "Ky Quan San Trek (Bach Moc Luong Tu): 3 Days from Sa Pa",
-    seoDescription: "3-day Ky Quan San trek from Sa Pa to Vietnam's 4th-highest peak (3,046m): two nights at Núi Muối hut, guide, porter, meals, insurance and border registration.",
+    seoDescription: "3-day Ky Quan San trek from Sa Pa to Vietnam's 4th-highest peak (3,046m): two nights at Núi Muối hut, guide, porter, meals, insurance and registration.",
     tagline: "Three days from Sa Pa to Vietnam's fourth-highest peak (Bạch Mộc Lương Tử, 3,046m) — two nights at the Núi Muối hut and a Dao herbal bath on the way home.",
     description: "The trekking-only version of Ky Quan San, for travellers already in Sa Pa. Known to trekkers as Bạch Mộc Lương Tử, the 3,046m peak on the Lào Cai–Lai Châu border is the fourth-highest in Vietnam. Day 1 climbs from the Ky Quan San trailhead (1,136m) through cardamom and bamboo forest to the Núi Muối hut at around 2,100m for sunset and a hot dinner. Day 2 is the summit: moss forest, bamboo forest and the exposed dinosaur-spine ridges up to the 3,046m marker, then back to the hut. Day 3 descends the same trail to Sa Pa, with a Dao herbal bath and dinner before an optional night bus to Hanoi (not included).",
     highlights: [

@@ -121,7 +121,7 @@ trong `global.css`.
 - **Ngôn ngữ website:** tiếng Anh (chính), có nhắc EN / FR / DE.
 
 **Pháp lý (giữ nguyên ở footer):** Travel agency license
-`01-3135/2026/CDLQGVN-GP LHQT`. © 2026 Morning Vietnam Co. Ltd.
+`01-3135/2026/CDLQGVN-GP LHQT`. © 2026 Morning Vietnam (Vietnam Rise Co., Ltd).
 
 ---
 

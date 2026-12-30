@@ -34,6 +34,9 @@
     "coverImage": {
       "type": "string"
     },
+    "thumbnailImage": {
+      "type": "string"
+    },
     "author": {
       "type": "object",
       "properties": {

@@ -3,6 +3,12 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 
+// Chốt an toàn: trên Vercel, thiếu khóa Lark thì DỪNG deploy (web cũ vẫn chạy),
+// thay vì đưa lên một bản có form liên hệ bị hỏng mà không ai biết.
+if (process.env.VERCEL && !process.env.LARK_APP_SECRET) {
+  throw new Error('Thieu bien LARK_APP_SECRET. Vao Vercel → Settings → Environment Variables de them, roi deploy lai.');
+}
+
 export default defineConfig({
   site: 'https://morningvietnam.co',
 

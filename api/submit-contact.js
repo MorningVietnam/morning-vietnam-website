@@ -1,5 +1,6 @@
+// Khóa bí mật KHÔNG viết trong code: khai báo ở Vercel → Settings → Environment Variables.
 const APP_ID = 'cli_aab49c889bf85e17';
-const APP_SECRET = 'WQ1WxnTll984gpZEuYlKbd1jCHpFgjXV';
+const APP_SECRET = process.env.LARK_APP_SECRET;
 const BASE_ID = 'OdUNbYniEa7qZFsHZAzjO1mLphb';
 const TABLE_ID = 'tbl7EWLIrF0AFX1m';
 const LARK_API = 'https://open.larksuite.com';
@@ -11,6 +12,7 @@ const CORS = {
 };
 
 async function getToken() {
+  if (!APP_SECRET) throw new Error('Missing LARK_APP_SECRET environment variable');
   const res = await fetch(`${LARK_API}/open-apis/auth/v3/tenant_access_token/internal`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -53,7 +55,9 @@ export default async function handler(req, res) {
     if (kind === 'newsletter' || kind === 'notify') {
       // Không phải lead hỏi tour → không gắn trạng thái 'New' để Sales không phải chăm sóc như lead nóng
       if (!fields['Tên KH']) fields['Tên KH'] = kind === 'newsletter' ? 'Newsletter subscriber' : 'Waitlist';
-      const tag = kind === 'newsletter' ? '[NEWSLETTER] Đăng ký nhận bản tin' : `[WAITLIST] Muốn được báo khi mở tour: ${body.tour || '(không rõ tour)'}`;
+      // Đăng ký từ trong bài viết → ghi kèm bài nào để biết bài nào thu được email
+      const from = typeof body.page === 'string' && body.page.startsWith('/') ? ` (từ ${body.page.slice(0, 120)})` : '';
+      const tag = kind === 'newsletter' ? `[NEWSLETTER] Đăng ký nhận bản tin${from}` : `[WAITLIST] Muốn được báo khi mở tour: ${body.tour || '(không rõ tour)'}`;
       fields['Yêu cầu chi tiết của khách'] = tag;
       delete fields['Tour interest'];
     } else {
@@ -71,6 +75,7 @@ export default async function handler(req, res) {
     return res.status(200).json({ success: true });
   } catch (e) {
     console.error('submit-contact error:', e.message);
-    return res.status(500).json({ success: false, error: e.message });
+    // Không trả chi tiết lỗi nội bộ ra ngoài (chỉ ghi vào log của Vercel)
+    return res.status(500).json({ success: false });
   }
 }

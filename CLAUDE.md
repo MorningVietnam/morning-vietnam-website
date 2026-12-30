@@ -138,6 +138,18 @@ trong `global.css`.
 
 ---
 
+## 6a. Journal (/blog) — khai báo khi thêm bài mới
+
+Trang /blog xếp bài theo nhu cầu khách (quy tắc ở `src/data/blog-topics.ts`).
+Mỗi file .mdx cần khai báo:
+
+- `topics`: `trek-ride`, `culture-people`, `nature`, `plan-your-trip`,
+  `behind-the-tour`. Cái ĐẦU TIÊN quyết định khối trên /blog.
+- `places`: ví dụ `["sapa", "lai-chau"]`, để gợi ý bài cùng nơi.
+- `audience: "pakistan-gulf"` cho bài visa/khách Pakistan, Gulf.
+- `relatedTours`: tối đa 3 slug tour đúng chủ đề; chưa có thì bỏ trống.
+- `featured: true`: chỉ đặt cho MỘT bài nổi bật.
+
 ## 6b. Đa ngôn ngữ (i18n)
 
 Website hỗ trợ nhiều ngôn ngữ theo kiểu **subpath**. Chi tiết đầy đủ ở
@@ -168,8 +180,10 @@ Khi đụng tới các phần này, lưu ý chúng **chưa hoàn thiện**:
 - **Meta Pixel ĐÃ BẬT (11/2026):** ID `27362455536766974` trong `BaseLayout.astro` —
   PageView mọi trang, `Contact` khi bấm link WhatsApp, `Lead` khi form /contact gửi
   thành công. GTM vẫn chưa dùng (`GTM-XXXXXXX` đang comment).
-- **Bảo mật:** `api/submit-contact.js` đang hardcode Lark App Secret trong repo public →
-  cần đổi secret và chuyển sang biến môi trường Vercel.
+- **Bảo mật:** `api/submit-contact.js` đọc khóa từ biến môi trường `LARK_APP_SECRET` (Vercel).
+  Khóa cũ vẫn nằm trong lịch sử git → chủ dự án phải đổi khóa trong Lark Developer Console.
+  Thiếu biến này thì `astro.config.mjs` chặn deploy.
+- **Email trong bài:** `BlogSubscribe.astro` chèn giữa mọi bài Journal; chưa có tài liệu tặng.
 - **`src/pages/index.astro` đang có thay đổi chưa commit** (tại thời điểm viết file này).
 
 ---

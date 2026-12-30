@@ -62,7 +62,13 @@ const {
 
 const ogImageFinal = ogImage ?? image;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? siteURL);
+// Quy ước URL toàn site: KHÔNG có dấu '/' ở cuối (trừ trang chủ '/').
+// Canonical, hreflang, og:url, sitemap và link nội bộ phải cùng một dạng;
+// Vercel (vercel.json → trailingSlash:false) tự chuyển hướng 308 bản có '/' về bản không '/'.
+// Lệch dạng → Google tách 1 trang thành 2 URL (đã xảy ra, xem GSC 12/2026).
+// scripts/check-trailing-slash.mjs chạy sau mỗi lần build và báo lỗi nếu lệch.
+const noSlash = (p: string) => (p.length > 1 && p.endsWith('/') ? p.replace(/\/+$/, '') : p);
+const canonicalURL = new URL(noSlash(Astro.url.pathname), Astro.site ?? siteURL);
 
 // Trang chủ của BẤT KỲ ngôn ngữ nào ('/' hoặc '/vi') đều dùng tiêu đề riêng
 const isHome = stripLang(Astro.url.pathname) === '/';
@@ -76,12 +82,9 @@ const pageTitle = isHome
 // Chỉ liệt kê ngôn ngữ ĐÃ thật sự có bản dịch (khai báo trong src/i18n/config.ts).
 const alternates = getAlternates(Astro.url.pathname);
 
-// URL tuyệt đối có dấu '/' ở cuối — PHẢI khớp y hệt canonical (Astro build ra /tours/ chứ không phải /tours).
+// URL tuyệt đối KHÔNG có '/' cuối — PHẢI khớp y hệt canonical.
 // Lệch dấu '/' giữa hreflang và canonical → Google có thể bỏ qua cả cặp EN–VI.
-const absWithSlash = (p: string) => {
-  const withSlash = p.endsWith('/') ? p : `${p}/`;
-  return new URL(withSlash, Astro.site ?? siteURL).toString();
-};
+const absURL = (p: string) => new URL(noSlash(p), Astro.site ?? siteURL).toString();
 
 // ── Schema "công ty" (JSON-LD) — chỉ in ở trang chủ EN + VI ───────────────
 // Giúp Google và các công cụ AI (ChatGPT, Perplexity…) hiểu Morning Vietnam là ai:
@@ -218,9 +221,9 @@ const orgSchema = {
        coi bản VI và bản EN là nội dung trùng lặp.
        x-default = bản mặc định cho khách ở nước không khớp ngôn ngữ nào. -->
   {alternates.map((alt) => (
-    <link rel="alternate" hreflang={alt.htmlLang} href={absWithSlash(alt.path)} />
+    <link rel="alternate" hreflang={alt.htmlLang} href={absURL(alt.path)} />
   ))}
-  <link rel="alternate" hreflang="x-default" href={absWithSlash(stripLang(Astro.url.pathname))} />
+  <link rel="alternate" hreflang="x-default" href={absURL(stripLang(Astro.url.pathname))} />
   {isHome && <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />}
 
   <!-- Open Graph -->

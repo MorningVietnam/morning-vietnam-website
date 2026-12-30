@@ -182,3 +182,8 @@ Khi đụng tới các phần này, lưu ý chúng **chưa hoàn thiện**:
 4. **Hỏi khi thiếu thông tin**, không đoán mò (đặc biệt giá, ngày, số liệu).
 5. Trình bày **đủ sâu, súc tích, thẳng thắn**; phản biện khi thấy quyết định có rủi ro.
 6. Mọi giải thích bằng **tiếng Việt**, thuật ngữ kỹ thuật giữ tiếng Anh nhưng hạn chế.
+7. **URL không có dấu `/` ở cuối** (trừ trang chủ): viết `/tours/lai-chau-loop`, không
+   viết `/tours/lai-chau-loop/` — cả trong link nội bộ, .mdx, tours.ts, llms.txt.
+   Đồng bộ ở 3 chỗ: `astro.config.mjs` (`trailingSlash: 'never'`), `vercel.json`
+   (`trailingSlash: false`, redirect 308) và canonical/hreflang trong `BaseLayout.astro`.
+   `scripts/check-trailing-slash.mjs` chạy sau mỗi `npm run build` và làm build lỗi nếu lệch.

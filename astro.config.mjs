@@ -6,6 +6,11 @@ import mdx from '@astrojs/mdx';
 export default defineConfig({
   site: 'https://morningvietnam.co',
 
+  // URL KHÔNG có dấu '/' cuối (/tours/lai-chau-loop, không phải /tours/lai-chau-loop/).
+  // Giữ đồng bộ với vercel.json (trailingSlash: false) và canonical trong BaseLayout.
+  // Đừng đổi lại: 2 dạng URL song song làm Google tách 1 trang thành 2 (GSC 12/2026).
+  trailingSlash: 'never',
+
   // ── Đa ngôn ngữ ─────────────────────────────────────────────────────────
   // 'en' là mặc định và KHÔNG có prefix → mọi URL tiếng Anh hiện tại giữ
   // nguyên (/tours, /contact...). Không mất SEO đã có.

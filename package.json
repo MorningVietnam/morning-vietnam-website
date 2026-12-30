@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "prebuild": "node scripts/make-gallery-thumbs.mjs",
     "build": "astro build",
+    "postbuild": "node scripts/check-trailing-slash.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "optimize-images": "node scripts/optimize-tour-images.mjs",

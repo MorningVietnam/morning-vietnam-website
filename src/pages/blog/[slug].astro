@@ -57,7 +57,7 @@ const morePosts = relatedPosts(post, allPosts);
   title={post.data.title}
   description={post.data.excerpt}
   navTheme="on-white"
-  ogImage={post.data.coverImage}
+  ogImage={post.data.thumbnailImage ?? post.data.coverImage}
   ogType="article"
   publishedAt={post.data.publishedAt}
   author={post.data.author.name}
@@ -103,8 +103,12 @@ const morePosts = relatedPosts(post, allPosts);
         </div>
       </div>
 
-      <div class="blog-detail__hero-right">
-        <img src={post.data.coverImage} alt={post.data.title} fetchpriority="high" />
+      <div class:list={['blog-detail__hero-right', { 'has-wide': post.data.thumbnailImage }]}>
+        {/* Có thumbnailImage (16:9) thì điện thoại dùng ảnh ngang, không bị cắt chữ trên ảnh */}
+        <picture>
+          {post.data.thumbnailImage && <source media="(max-width: 900px)" srcset={post.data.thumbnailImage} />}
+          <img src={post.data.coverImage} alt={post.data.title} fetchpriority="high" />
+        </picture>
       </div>
     </div>
   </section>
@@ -322,6 +326,7 @@ const morePosts = relatedPosts(post, allPosts);
     display: flex;
     align-items: stretch;
   }
+  .blog-detail__hero-right picture { display: contents; }
   .blog-detail__hero-right img {
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -604,6 +609,7 @@ const morePosts = relatedPosts(post, allPosts);
       min-height: auto;
     }
     .blog-detail__hero-right img { aspect-ratio: 4/3; }
+    .blog-detail__hero-right.has-wide img { aspect-ratio: 16/9; }
     .blog-detail__spec-row { grid-template-columns: 1fr; gap: 20px; }
     .blog-detail__body-inner {
       grid-template-columns: 1fr;

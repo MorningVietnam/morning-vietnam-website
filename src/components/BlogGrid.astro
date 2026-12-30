@@ -2,11 +2,15 @@
 import type { CollectionEntry } from 'astro:content';
 import BlogCard from './BlogCard.astro';
 
-interface Props { posts: CollectionEntry<'blog'>[]; }
-const { posts } = Astro.props;
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  /** Trên điện thoại: xếp thành 1 hàng vuốt ngang thay vì chồng dọc (dùng ở trang /blog). */
+  scrollOnMobile?: boolean;
+}
+const { posts, scrollOnMobile = false } = Astro.props;
 ---
 
-<div class="blog-grid">
+<div class:list={['blog-grid', { 'blog-grid--scroll': scrollOnMobile }]}>
   {posts.map(post => <BlogCard entry={post} />)}
 </div>
 
@@ -19,4 +23,18 @@ const { posts } = Astro.props;
   }
   @media (max-width: 900px) { .blog-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .blog-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    .blog-grid--scroll {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--space-md);
+      margin: 0 calc(-1 * var(--space-md));
+      padding: 0 var(--space-md) 12px;
+      scrollbar-width: none;
+    }
+    .blog-grid--scroll::-webkit-scrollbar { display: none; }
+    .blog-grid--scroll > :global(*) { flex: 0 0 82%; scroll-snap-align: start; }
+  }
 </style>

@@ -13,6 +13,9 @@ const blog = defineCollection({
     updatedAt: z.coerce.date().optional(),
     readTime: z.number().positive(),
     coverImage: z.string(),
+    // Tuỳ chọn: ảnh ngang 16:9 cho thẻ bài ở /blog, ảnh chia sẻ mạng xã hội (og:image)
+    // và ảnh đầu bài trên điện thoại. Bỏ trống thì mọi chỗ dùng coverImage như cũ.
+    thumbnailImage: z.string().optional(),
     author: z.object({
       name: z.string(),
       role: z.string().optional(),

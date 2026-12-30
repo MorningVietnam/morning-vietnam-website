@@ -6,14 +6,41 @@ import BlogTopicNav from '../../components/BlogTopicNav.astro';
 import { getCollection } from 'astro:content';
 import { BLOG_TOPICS, TOPIC_KEYS, mainTopic, byNewest } from '../../data/blog-topics';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(byNewest);
+const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft)).sort(byNewest);
 // Bài nổi bật: bài đầu tiên có `featured: true` trong file .mdx
 const featured = posts.find(p => p.data.featured) ?? posts[0];
 
+// Mỗi nhóm bày tối đa 6 bài. Lượt 1: bài có chủ đề chính là nhóm đó.
+// Lượt 2: nhóm còn chỗ thì thêm bài có nhắc chủ đề đó nhưng chưa hiện ở đâu trên trang.
+// Mỗi bài chỉ hiện một lần trên trang /blog (trừ nhóm quá ít bài, xem bên dưới).
+const PER_SECTION = 6;
+const shown = new Set([featured.id]);
+const buckets = Object.fromEntries(TOPIC_KEYS.map(key => {
+  const primary = posts.filter(p => !shown.has(p.id) && mainTopic(p) === key).slice(0, PER_SECTION);
+  primary.forEach(p => shown.add(p.id));
+  return [key, primary];
+}));
+for (const key of TOPIC_KEYS) {
+  const extra = posts
+    .filter(p => !shown.has(p.id) && p.data.topics.includes(key))
+    .slice(0, PER_SECTION - buckets[key].length);
+  extra.forEach(p => shown.add(p.id));
+  buckets[key] = [...buckets[key], ...extra];
+}
+// Nhóm còn dưới 3 bài thì cho phép lặp lại bài đã hiện ở nhóm khác, cho đủ một hàng.
+const MIN_SECTION = 3;
+for (const key of TOPIC_KEYS) {
+  if (buckets[key].length >= MIN_SECTION) continue;
+  const fill = posts
+    .filter(p => p.id !== featured.id && !buckets[key].includes(p) && p.data.topics.includes(key))
+    .slice(0, MIN_SECTION - buckets[key].length);
+  buckets[key] = [...buckets[key], ...fill];
+}
+for (const key of TOPIC_KEYS) buckets[key].sort(byNewest);
 const sections = TOPIC_KEYS.map(key => ({
   key,
   ...BLOG_TOPICS[key],
-  posts: posts.filter(p => p.id !== featured.id && mainTopic(p) === key).slice(0, 3),
+  posts: buckets[key],
   total: posts.filter(p => p.data.topics.includes(key)).length,
 })).filter(s => s.posts.length > 0);
 ---
@@ -46,7 +73,7 @@ const sections = TOPIC_KEYS.map(key => ({
               <a class="blog-index__more" href={`/blog/topic/${s.key}`}>See all {s.total} →</a>
             )}
           </div>
-          <BlogGrid posts={s.posts} />
+          <BlogGrid posts={s.posts} scrollOnMobile />
         </section>
       ))}
     </div>

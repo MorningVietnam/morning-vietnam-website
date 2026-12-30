@@ -9,21 +9,24 @@ interface Props {
 }
 
 const { entry, featured = false } = Astro.props;
-const { title, excerpt, coverImage, author, readTime, publishedAt } = entry.data;
+const { title, excerpt, coverImage, thumbnailImage, author, readTime, publishedAt } = entry.data;
 const dateStr = publishedAt.toLocaleDateString('en-US', {
   day: 'numeric', month: 'short', year: 'numeric'
 });
 ---
 
 <article class:list={['blog-card', { 'blog-card--featured': featured }]}>
-  <div class="blog-card__image">
-    <img src={coverImage} alt={title} loading={featured ? 'eager' : 'lazy'} />
+  {/* Ảnh thumbnail 16:9 hiện đủ khung 16:9 để không cắt chữ ở hai mép */}
+  <div class:list={['blog-card__image', { 'blog-card__image--wide': thumbnailImage }]}>
+    <img src={thumbnailImage ?? coverImage} alt={title} loading={featured ? 'eager' : 'lazy'} />
   </div>
   <div class="blog-card__body">
     <div class="blog-card__meta">
       <span class="blog-card__cat">{BLOG_TOPICS[mainTopic(entry)].label}</span>
       <span class="blog-card__dot">•</span>
       <span class="blog-card__date">{dateStr}</span>
+      {/* Nháp chỉ hiện khi chạy dev (npm run dev) để duyệt; bản build thật không có */}
+      {import.meta.env.DEV && entry.data.draft && <span class="blog-card__draft">Draft</span>}
     </div>
     <h3 class="blog-card__title">
       <a class="blog-card__link" href={`/blog/${entry.id}`}>{title}</a>
@@ -57,6 +60,7 @@ const dateStr = publishedAt.toLocaleDateString('en-US', {
     overflow: hidden;
     background: var(--color-light-cyan);
   }
+  .blog-card__image--wide { aspect-ratio: 16/9; }
   .blog-card__image img {
     width: 100%; height: 100%;
     object-fit: cover;
@@ -66,6 +70,13 @@ const dateStr = publishedAt.toLocaleDateString('en-US', {
 
   .blog-card__body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 
+  .blog-card__draft {
+    padding: 2px 8px;
+    border-radius: var(--radius-sm, 4px);
+    background: var(--color-nordic);
+    color: var(--color-white);
+    letter-spacing: 0.1em;
+  }
   .blog-card__meta {
     display: flex; align-items: center; gap: 8px;
     font-size: 11px;

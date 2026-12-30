@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 import { BLOG_TOPICS, TOPIC_KEYS, byNewest, type BlogTopic } from '../../../data/blog-topics';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
   return TOPIC_KEYS
     .filter(t => posts.some(p => p.data.topics.includes(t)))
     .map(topic => ({ params: { topic } }));
@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
 const topic = Astro.params.topic as BlogTopic;
 const info = BLOG_TOPICS[topic];
-const posts = (await getCollection('blog', ({ data }) => !data.draft && data.topics.includes(topic)))
+const posts = (await getCollection('blog', ({ data }) => (import.meta.env.DEV || !data.draft) && data.topics.includes(topic)))
   .sort(byNewest);
 
 // Tách riêng bài cho khách Pakistan/Gulf để không lẫn với khách khác

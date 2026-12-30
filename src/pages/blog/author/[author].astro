@@ -5,7 +5,7 @@ import { getCollection } from 'astro:content';
 import { authorSlug, byNewest } from '../../../data/blog-topics';
 
 export async function getStaticPaths() {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(byNewest);
+  const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft)).sort(byNewest);
   const slugs = [...new Set(posts.map(p => authorSlug(p.data.author.name)))];
   return slugs.map(author => ({
     params: { author },

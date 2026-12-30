@@ -1,4 +1,6 @@
 ---
+import { authorSlug } from '../data/blog-topics';
+
 interface Props {
   author: { name: string; role?: string; avatar?: string; quote?: string };
   headings: Array<{ depth: number; slug: string; text: string }>;
@@ -20,7 +22,9 @@ const tocItems = headings.filter(h => h.depth === 2);
   )}
 
   <div class="blog-sidebar__author">
-    <p class="blog-sidebar__name">{author.name}</p>
+    <p class="blog-sidebar__name">
+      <a href={`/blog/author/${authorSlug(author.name)}`} style="color: inherit; text-decoration: none;">{author.name}</a>
+    </p>
     {author.role && <p class="blog-sidebar__role" set:html={author.role} />}
   </div>
 

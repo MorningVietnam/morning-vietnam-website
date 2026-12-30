@@ -1,47 +1,51 @@
 ---
-import { BLOG_CATEGORIES } from '../data/blog-categories';
+import type { CollectionEntry } from 'astro:content';
+import { BLOG_TOPICS, mainTopic, authorSlug } from '../data/blog-topics';
 
 interface Props {
-  entry: {
-    id: string;
-    data: {
-      title: string;
-      excerpt: string;
-      category: 'travel-guides' | 'deep-culture' | 'behind-the-tour';
-      publishedAt: Date;
-      coverImage: string;
-      readTime: number;
-    };
-  };
+  entry: CollectionEntry<'blog'>;
+  /** Thẻ lớn nằm ngang cho bài nổi bật. */
+  featured?: boolean;
 }
 
-const { entry } = Astro.props;
-const cat = BLOG_CATEGORIES[entry.data.category];
-const dateStr = entry.data.publishedAt.toLocaleDateString('en-US', {
-  day: 'numeric', month: 'long', year: 'numeric'
+const { entry, featured = false } = Astro.props;
+const { title, excerpt, coverImage, author, readTime, publishedAt } = entry.data;
+const dateStr = publishedAt.toLocaleDateString('en-US', {
+  day: 'numeric', month: 'short', year: 'numeric'
 });
 ---
 
-<a href={`/blog/${entry.id}`} class="blog-card">
+<article class:list={['blog-card', { 'blog-card--featured': featured }]}>
   <div class="blog-card__image">
-    <img src={entry.data.coverImage} alt={entry.data.title} loading="lazy" />
+    <img src={coverImage} alt={title} loading={featured ? 'eager' : 'lazy'} />
   </div>
   <div class="blog-card__body">
     <div class="blog-card__meta">
-      <span class="blog-card__cat">{cat.label}</span>
+      <span class="blog-card__cat">{BLOG_TOPICS[mainTopic(entry)].label}</span>
       <span class="blog-card__dot">•</span>
       <span class="blog-card__date">{dateStr}</span>
     </div>
-    <h3 class="blog-card__title">{entry.data.title}</h3>
+    <h3 class="blog-card__title">
+      <a class="blog-card__link" href={`/blog/${entry.id}`}>{title}</a>
+    </h3>
+    <p class="blog-card__excerpt">{excerpt}</p>
+    <div class="blog-card__byline">
+      <a class="blog-card__author" href={`/blog/author/${authorSlug(author.name)}`}>
+        {author.avatar && <img src={author.avatar} alt="" loading="lazy" />}
+        <span>{author.name}</span>
+      </a>
+      <span class="blog-card__dot">•</span>
+      <span>{readTime} min read</span>
+    </div>
   </div>
-</a>
+</article>
 
 <style>
   .blog-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    text-decoration: none;
     color: inherit;
     transition: transform 0.4s var(--ease-smooth);
   }
@@ -60,7 +64,7 @@ const dateStr = entry.data.publishedAt.toLocaleDateString('en-US', {
   }
   .blog-card:hover .blog-card__image img { transform: scale(1.05); }
 
-  .blog-card__body { display: flex; flex-direction: column; gap: 10px; }
+  .blog-card__body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 
   .blog-card__meta {
     display: flex; align-items: center; gap: 8px;
@@ -79,5 +83,54 @@ const dateStr = entry.data.publishedAt.toLocaleDateString('en-US', {
     font-weight: 700;
     color: var(--color-nordic);
     line-height: 1.3;
+    margin: 0;
+  }
+  .blog-card__link { color: inherit; text-decoration: none; }
+  /* Cả thẻ bấm được, riêng tên tác giả nằm trên lớp này để dẫn sang trang tác giả */
+  .blog-card__link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+
+  .blog-card__excerpt {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-nordic);
+    opacity: 0.65;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .blog-card__byline {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px;
+    color: var(--color-nordic);
+    margin-top: 4px;
+  }
+  .blog-card__author {
+    position: relative;
+    z-index: 2;
+    display: inline-flex; align-items: center; gap: 8px;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .blog-card__author:hover { color: var(--color-java); }
+  .blog-card__author img {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .blog-card--featured {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .blog-card--featured .blog-card__title { font-size: clamp(26px, 3vw, 40px); line-height: 1.15; }
+  .blog-card--featured .blog-card__excerpt { font-size: 16px; -webkit-line-clamp: 4; }
+  @media (max-width: 900px) {
+    .blog-card--featured { grid-template-columns: 1fr; gap: 20px; }
   }
 </style>

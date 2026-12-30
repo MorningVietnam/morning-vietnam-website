@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BlogGrid from '../../../components/BlogGrid.astro';
+import BlogTopicNav from '../../../components/BlogTopicNav.astro';
+import { getCollection } from 'astro:content';
+import { BLOG_TOPICS, TOPIC_KEYS, byNewest, type BlogTopic } from '../../../data/blog-topics';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return TOPIC_KEYS
+    .filter(t => posts.some(p => p.data.topics.includes(t)))
+    .map(topic => ({ params: { topic } }));
+}
+
+const topic = Astro.params.topic as BlogTopic;
+const info = BLOG_TOPICS[topic];
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.topics.includes(topic)))
+  .sort(byNewest);
+
+// Tách riêng bài cho khách Pakistan/Gulf để không lẫn với khách khác
+const general = posts.filter(p => p.data.audience === 'all');
+const gulf = posts.filter(p => p.data.audience === 'pakistan-gulf');
+---
+
+<BaseLayout title={`${info.label} — Journal`} description={info.seoDescription} navTheme="on-white">
+  <section class="blog-topic">
+    <div class="container">
+      <p class="section-label">✦ Journal</p>
+      <h1 class="blog-topic__heading">{info.label}</h1>
+      <p class="blog-topic__desc">{info.blurb}</p>
+
+      <BlogTopicNav active={topic} />
+
+      {general.length > 0 && <BlogGrid posts={general} />}
+
+      {gulf.length > 0 && (
+        <>
+          {general.length > 0 && (
+            <h2 class="blog-topic__subheading">For travellers from Pakistan &amp; the Gulf</h2>
+          )}
+          <BlogGrid posts={gulf} />
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-topic { padding: 120px 0 100px; background: var(--color-white); }
+  .blog-topic__heading {
+    font-family: var(--font-heading);
+    font-size: clamp(44px, 7vw, 80px);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    color: var(--color-nordic);
+    margin: 16px 0;
+  }
+  .blog-topic__desc { font-size: 17px; color: var(--color-nordic); opacity: 0.65; margin-bottom: 32px; }
+  .blog-topic__subheading {
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 2.5vw, 32px);
+    font-weight: 700;
+    color: var(--color-nordic);
+    margin: 72px 0 32px;
+  }
+</style>

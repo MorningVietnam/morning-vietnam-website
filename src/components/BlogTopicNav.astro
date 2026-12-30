@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import { BLOG_TOPICS, TOPIC_KEYS, type BlogTopic } from '../data/blog-topics';
+
+interface Props { active?: BlogTopic | 'all'; }
+const { active } = Astro.props;
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const topics = TOPIC_KEYS.filter(t => posts.some(p => p.data.topics.includes(t)));
+---
+
+<nav class="blog-topics" aria-label="Journal topics">
+  <a href="/blog" class:list={['blog-chip', { 'blog-chip--active': active === 'all' }]}>All</a>
+  {topics.map(t => (
+    <a href={`/blog/topic/${t}`} class:list={['blog-chip', { 'blog-chip--active': active === t }]}>
+      {BLOG_TOPICS[t].label}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .blog-topics { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 56px; }
+  .blog-chip {
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 1.5px solid color-mix(in srgb, var(--color-nordic) 15%, transparent);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-nordic);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .blog-chip:hover { border-color: var(--color-java); color: var(--color-java); }
+  .blog-chip--active,
+  .blog-chip--active:hover {
+    background: var(--color-nordic);
+    border-color: var(--color-nordic);
+    color: var(--color-light-cyan);
+  }
+</style>

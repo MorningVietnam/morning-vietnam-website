@@ -1,42 +1,60 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BlogCard from '../../components/BlogCard.astro';
+import BlogGrid from '../../components/BlogGrid.astro';
+import BlogTopicNav from '../../components/BlogTopicNav.astro';
 import { getCollection } from 'astro:content';
-import { BLOG_CATEGORIES } from '../../data/blog-categories';
+import { BLOG_TOPICS, TOPIC_KEYS, mainTopic, byNewest } from '../../data/blog-topics';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(byNewest);
+// Bài nổi bật: bài đầu tiên có `featured: true` trong file .mdx
+const featured = posts.find(p => p.data.featured) ?? posts[0];
+
+const sections = TOPIC_KEYS.map(key => ({
+  key,
+  ...BLOG_TOPICS[key],
+  posts: posts.filter(p => p.id !== featured.id && mainTopic(p) === key).slice(0, 3),
+  total: posts.filter(p => p.data.topics.includes(key)).length,
+})).filter(s => s.posts.length > 0);
 ---
 
 <BaseLayout
   title="Vietnam Travel Guides & Stories"
-  description="Vietnam travel guides and stories from our local hosts: when to trek, which loop to ride, rice seasons and the culture behind the places we take you."
+  description="Vietnam travel guides and stories from our local hosts: trekking and motorbike routes, village culture, nature seasons and how to plan your trip."
   navTheme="on-white"
 >
   <section class="blog-index">
     <div class="container">
-      <p class="section-label">✦ Latest stories</p>
+      <p class="section-label">✦ Journal</p>
       <h1 class="blog-index__heading">Stories from the road.</h1>
-      <p class="blog-index__sub">
-        Guides, deep culture, and dispatches from the field.
-      </p>
+      <p class="blog-index__sub">Pick what brings you to Vietnam.</p>
 
-      <div class="blog-index__filters">
-        <a href="/blog" class="blog-chip blog-chip--active">All</a>
-        {Object.entries(BLOG_CATEGORIES).map(([slug, cat]) => (
-          <a href={`/blog/category/${slug}`} class="blog-chip">{cat.label}</a>
-        ))}
+      <BlogTopicNav active="all" />
+
+      <div class="blog-index__featured">
+        <BlogCard entry={featured} featured />
       </div>
 
-      <div class="blog-index__grid">
-        {posts.map(post => <BlogCard entry={post} />)}
-      </div>
+      {sections.map(s => (
+        <section class="blog-index__section" aria-labelledby={`topic-${s.key}`}>
+          <div class="blog-index__section-head">
+            <div>
+              <h2 id={`topic-${s.key}`} class="blog-index__section-title">{s.label}</h2>
+              <p class="blog-index__section-blurb">{s.blurb}</p>
+            </div>
+            {s.total > s.posts.length && (
+              <a class="blog-index__more" href={`/blog/topic/${s.key}`}>See all {s.total} →</a>
+            )}
+          </div>
+          <BlogGrid posts={s.posts} />
+        </section>
+      ))}
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .blog-index { padding: 120px 0 100px; background: white; }
+  .blog-index { padding: 120px 0 100px; background: var(--color-white); }
   .blog-index__heading {
     font-family: var(--font-heading);
     font-size: clamp(44px, 7vw, 96px);
@@ -51,35 +69,35 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
     line-height: 1.6;
     color: var(--color-nordic);
     opacity: 0.65;
-    margin-bottom: 48px;
+    margin-bottom: 32px;
   }
-  .blog-index__filters {
+  .blog-index__section {
+    margin-top: 72px;
+    padding-top: 48px;
+    border-top: 1px solid color-mix(in srgb, var(--color-nordic) 10%, transparent);
+  }
+  .blog-index__section-head {
     display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 64px;
+    gap: 16px;
+    margin-bottom: 32px;
   }
-  .blog-chip {
-    padding: 8px 18px;
-    border-radius: 100px;
-    border: 1.5px solid rgba(4, 51, 65, 0.15);
-    font-size: 13px;
-    font-weight: 600;
+  .blog-index__section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--color-nordic);
+    margin: 0 0 8px;
+  }
+  .blog-index__section-blurb { font-size: 16px; color: var(--color-nordic); opacity: 0.65; margin: 0; }
+  .blog-index__more {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-java);
     text-decoration: none;
-    transition: all 0.2s ease;
   }
-  .blog-chip:hover { border-color: var(--color-java); color: var(--color-java); }
-  .blog-chip--active {
-    background: var(--color-nordic);
-    border-color: var(--color-nordic);
-    color: white;
-  }
-  .blog-index__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px 24px;
-  }
-  @media (max-width: 900px) { .blog-index__grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { .blog-index__grid { grid-template-columns: 1fr; } }
+  .blog-index__more:hover { color: var(--color-nordic); }
 </style>

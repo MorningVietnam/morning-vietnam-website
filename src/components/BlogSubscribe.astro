@@ -1,0 +1,116 @@
+---
+// Ô nhận email đặt trong mọi bài Journal (chèn giữa bài).
+// Chữ thay đổi theo loại bài. Khi có tài liệu tặng (vd checklist trekking),
+// thêm `download: { href: '/ten-file.pdf', label: '...' }` vào nhóm tương ứng:
+// link chỉ hiện SAU khi khách đăng ký.
+import type { CollectionEntry } from 'astro:content';
+import { mainTopic } from '../data/blog-topics';
+
+interface Props { post: CollectionEntry<'blog'>; }
+const { post } = Astro.props;
+
+type Copy = { title: string; text: string; download?: { href: string; label: string } };
+const COPY: Record<'trek' | 'gulf' | 'default', Copy> = {
+  trek: {
+    title: 'Planning a trek in Vietnam?',
+    text: 'Get our new trail guides and stories from the mountains in your inbox.',
+  },
+  gulf: {
+    title: 'Coming from Pakistan or the Gulf?',
+    text: 'Get our new planning guides for your trip to Vietnam in your inbox.',
+  },
+  default: {
+    title: 'Like stories like this one?',
+    text: 'Get new tours and real stories from the road in your inbox.',
+  },
+};
+
+const group = post.data.audience === 'pakistan-gulf' ? 'gulf' : mainTopic(post) === 'trek-ride' ? 'trek' : 'default';
+const copy = COPY[group];
+---
+
+<aside class="blog-sub" data-blog-sub data-page={`/blog/${post.id}`} aria-label="Email sign-up">
+  <div class="blog-sub__title">{copy.title}</div>
+  <div class="blog-sub__text">{copy.text}</div>
+  <form class="blog-sub__form">
+    <input type="email" name="email" required autocomplete="email" placeholder="your@email.com" aria-label="Email address" />
+    <button type="submit">Send me stories</button>
+  </form>
+  <div class="blog-sub__done" role="status" hidden>
+    Thank you — you're on the list.
+    {copy.download && <a href={copy.download.href}>{copy.download.label}</a>}
+  </div>
+  <div class="blog-sub__error" role="alert" hidden>Something went wrong. Please try again.</div>
+  <div class="blog-sub__note">See our <a href="/privacy-policy">privacy policy</a>.</div>
+</aside>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-blog-sub]');
+  if (box) {
+    // Đưa ô vào giữa bài (trước tiêu đề mục ở giữa). Bài ngắn thì giữ ở cuối bài.
+    const headings = box.parentElement?.querySelectorAll(':scope > h2');
+    if (headings && headings.length >= 4) headings[Math.floor(headings.length / 2)].before(box);
+
+    const form = box.querySelector('form')!;
+    const done = box.querySelector<HTMLElement>('.blog-sub__done')!;
+    const error = box.querySelector<HTMLElement>('.blog-sub__error')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const button = form.querySelector('button')!;
+      button.disabled = true;
+      error.hidden = true;
+      try {
+        const email = (new FormData(form).get('email') || '').toString();
+        const res = await fetch('/api/submit-contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ kind: 'newsletter', email, page: box.dataset.page }),
+        });
+        if (!res.ok) throw new Error('submit failed');
+        form.hidden = true;
+        done.hidden = false;
+      } catch {
+        error.hidden = false;
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .blog-sub {
+    margin: 40px 0;
+    padding: 28px;
+    background: var(--color-light-cyan);
+    border-radius: var(--radius-lg);
+  }
+  .blog-sub__title { font-family: var(--font-heading); font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--color-nordic); }
+  .blog-sub__text { font-size: 15px; line-height: 1.6; color: var(--color-nordic); margin-top: 6px; }
+  .blog-sub__form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .blog-sub__form[hidden] { display: none; }
+  .blog-sub__form input {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 12px 18px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--color-nordic);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+  }
+  .blog-sub__form button {
+    padding: 12px 22px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-white);
+    background: var(--color-nordic);
+    border: 0;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+  }
+  .blog-sub__form button:disabled { opacity: 0.6; cursor: default; }
+  .blog-sub__done, .blog-sub__error { margin-top: 16px; font-size: 15px; font-weight: 700; color: var(--color-nordic); }
+  .blog-sub__note { margin-top: 12px; font-size: 12px; color: var(--color-nordic); opacity: 0.7; }
+</style>

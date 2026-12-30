@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BlogCard from '../../../components/BlogCard.astro';
+import BlogTopicNav from '../../../components/BlogTopicNav.astro';
 import { BLOG_CATEGORIES, type BlogCategory } from '../../../data/blog-categories';
 
 export async function getStaticPaths() {
@@ -38,15 +39,7 @@ const posts = allPosts
       <h1 class="blog-cat__heading">{cat.label}</h1>
       <p class="blog-cat__desc">{cat.description}</p>
 
-      <div class="blog-cat__filters">
-        <a href="/blog" class="blog-chip">All</a>
-        {Object.entries(BLOG_CATEGORIES).map(([slug, c]) => (
-          <a
-            href={`/blog/category/${slug}`}
-            class:list={["blog-chip", { "blog-chip--active": slug === category }]}
-          >{c.label}</a>
-        ))}
-      </div>
+      <BlogTopicNav />
 
       {posts.length > 0 ? (
         <div class="blog-cat__grid">
@@ -93,29 +86,6 @@ const posts = allPosts
     color: var(--color-nordic);
     opacity: 0.6;
     margin-bottom: 48px;
-  }
-
-  .blog-cat__filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 64px;
-  }
-  .blog-chip {
-    padding: 8px 18px;
-    border-radius: 100px;
-    border: 1.5px solid rgba(4, 51, 65, 0.15);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--color-nordic);
-    text-decoration: none;
-    transition: all 0.2s ease;
-  }
-  .blog-chip:hover { border-color: var(--color-java); color: var(--color-java); }
-  .blog-chip--active {
-    background: var(--color-nordic);
-    border-color: var(--color-nordic);
-    color: white;
   }
 
   .blog-cat__grid {

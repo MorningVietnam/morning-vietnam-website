@@ -2,10 +2,12 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BlogSidebar from '../../components/BlogSidebar.astro';
-import BlogCard from '../../components/BlogCard.astro';
+import BlogGrid from '../../components/BlogGrid.astro';
+import BlogSubscribe from '../../components/BlogSubscribe.astro';
 import StickyTourBar from '../../components/blog/StickyTourBar.astro';
 import { BLOG_CATEGORIES } from '../../data/blog-categories';
 import { tours } from '../../data/tours';
+import { BLOG_TOPICS, mainTopic, relatedPosts } from '../../data/blog-topics';
 
 export async function getStaticPaths() {
   // Bản nháp (draft: true) chỉ xem được khi chạy `npm run dev` để duyệt bài;
@@ -37,17 +39,18 @@ const authorJobTitle = post.data.author.role
   .replace(/<[^>]+>/g, '')
   .trim();
 
-const relatedTour = post.data.relatedTourSlug
-  ? tours.find(t => t.slug === post.data.relatedTourSlug)
-  : null;
+// Tour đúng chủ đề cuối bài: theo `relatedTours`, không có thì lấy `relatedTourSlug`.
+// Bài chưa có tour phù hợp → khối này tự ẩn.
+const tourSlugs = post.data.relatedTours ?? (post.data.relatedTourSlug ? [post.data.relatedTourSlug] : []);
+const storyTours = tourSlugs
+  .map(slug => tours.find(t => t.slug === slug && !t.comingSoon))
+  .filter(t => t !== undefined);
+const topicKey = mainTopic(post);
 
 const pageUrl = `https://morningvietnam.co/blog/${post.id}`;
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
-const morePosts = allPosts
-  .filter(p => p.id !== post.id)
-  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
-  .slice(0, 3);
+const morePosts = relatedPosts(post, allPosts);
 ---
 
 <BaseLayout
@@ -67,7 +70,7 @@ const morePosts = allPosts
     <div class="container blog-detail__hero-inner">
       <div class="blog-detail__hero-left">
         <div class="blog-detail__meta">
-          <span class="blog-detail__cat">{cat.label}</span>
+          <a class="blog-detail__cat" href={`/blog/topic/${topicKey}`}>{BLOG_TOPICS[topicKey].label}</a>
           <span>•</span>
           <time datetime={isoDay(post.data.publishedAt)}>{dateStr}</time>
         </div>
@@ -119,16 +122,23 @@ const morePosts = allPosts
     <article class="blog-detail__article">
       <Content />
 
-      {relatedTour && (
+      <BlogSubscribe post={post} />
+
+      {storyTours.length > 0 && (
         <aside class="blog-detail__related-tour">
-          <p class="blog-detail__related-label">Mentioned in this post</p>
-          <a href={`/tours/${relatedTour.slug}`} class="blog-detail__tour-card">
-            <img src={relatedTour.image} alt={relatedTour.name} />
-            <div>
-              <p class="blog-detail__tour-name">{relatedTour.name}</p>
-              <p class="blog-detail__tour-tagline">{relatedTour.tagline}</p>
-            </div>
-          </a>
+          <p class="blog-detail__related-label">Tours for this story</p>
+          <div class="blog-detail__tour-list">
+            {storyTours.map(tour => (
+              <a href={`/tours/${tour.slug}`} class="blog-detail__tour-card">
+                <img src={tour.image} alt={tour.name} loading="lazy" />
+                <div>
+                  <p class="blog-detail__tour-name">{tour.name}</p>
+                  <p class="blog-detail__tour-duration">{tour.duration.join(' · ')}</p>
+                  <p class="blog-detail__tour-tagline">{tour.tagline}</p>
+                </div>
+              </a>
+            ))}
+          </div>
         </aside>
       )}
     </article>
@@ -138,11 +148,9 @@ const morePosts = allPosts
   {morePosts.length > 0 && (
     <section class="blog-detail__more">
       <div class="container">
-        <p class="section-label blog-detail__more-eyebrow">✦ Latest stories</p>
+        <p class="section-label blog-detail__more-eyebrow">✦ Read next</p>
         <h2 class="blog-detail__more-heading">More journeys</h2>
-        <div class="blog-detail__more-grid">
-          {morePosts.map(p => <BlogCard entry={p} />)}
-        </div>
+        <BlogGrid posts={morePosts} />
       </div>
     </section>
   )}
@@ -467,6 +475,21 @@ const morePosts = allPosts
     color: var(--color-java);
     margin-bottom: 16px;
   }
+  .blog-detail__cat { color: inherit; text-decoration: none; }
+  .blog-detail__tour-list { display: flex; flex-direction: column; gap: 12px; }
+  .blog-detail__article p.blog-detail__tour-name { font-size: 16px; line-height: 1.4; opacity: 1; margin: 0; }
+  .blog-detail__article p.blog-detail__tour-duration {
+    font-size: 11px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-java);
+    opacity: 1;
+    margin: 4px 0 0;
+  }
+  .blog-detail__article p.blog-detail__tour-tagline { font-size: 13px; line-height: 1.5; opacity: 0.65; margin: 4px 0 0; }
+  .blog-detail__article a.blog-detail__tour-card { text-decoration: none; }
   .blog-detail__tour-card {
     display: flex;
     gap: 16px;

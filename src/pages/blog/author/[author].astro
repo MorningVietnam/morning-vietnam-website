@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BlogGrid from '../../../components/BlogGrid.astro';
+import { getCollection } from 'astro:content';
+import { authorSlug, byNewest } from '../../../data/blog-topics';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(byNewest);
+  const slugs = [...new Set(posts.map(p => authorSlug(p.data.author.name)))];
+  return slugs.map(author => ({
+    params: { author },
+    props: { posts: posts.filter(p => authorSlug(p.data.author.name) === author) },
+  }));
+}
+
+const { posts } = Astro.props;
+const { author } = posts[0].data;
+const role = author.role?.replace(/<br\s*\/?>/gi, ', ').replace(/<[^>]+>/g, '').trim();
+---
+
+<BaseLayout
+  title={`Stories by ${author.name} — Journal`}
+  description={`Vietnam guides and stories written by ${author.name} for the Morning Vietnam Journal.`}
+  navTheme="on-white"
+>
+  <section class="blog-author">
+    <div class="container">
+      <p class="section-label"><a href="/blog">✦ Journal</a></p>
+      <header class="blog-author__head">
+        {author.avatar && <img src={author.avatar} alt={author.name} />}
+        <div>
+          <h1 class="blog-author__name">{author.name}</h1>
+          {role && <p class="blog-author__role">{role}</p>}
+        </div>
+      </header>
+      <BlogGrid posts={posts} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-author { padding: 120px 0 100px; background: var(--color-white); }
+  .blog-author .section-label a { color: inherit; text-decoration: none; }
+  .blog-author__head { display: flex; align-items: center; gap: 24px; margin: 24px 0 56px; }
+  .blog-author__head img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .blog-author__name {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-nordic);
+    margin: 0 0 4px;
+  }
+  .blog-author__role { font-size: 16px; color: var(--color-nordic); opacity: 0.65; margin: 0; }
+</style>

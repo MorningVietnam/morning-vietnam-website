@@ -153,13 +153,55 @@ const orgSchema = {
        Gắn trực tiếp gtag.js, KHÔNG qua GTM (GTM chưa có container thật).
        Sự kiện gửi lên GA4:
        - page_view: tự động mọi trang (+ Enhanced measurement bật trong GA4: scroll, outbound click…).
-       - click_whatsapp: khách bấm bất kỳ link wa.me nào → đánh dấu Key event trong GA4.
+       - click_whatsapp: khách bấm link WhatsApp BÁN HÀNG (84961836611) → Key event (đếm 1 lần/phiên trong GA4).
+       - click_whatsapp_team: bấm WhatsApp cá nhân của thành viên team → KHÔNG phải Key event.
+         Cả hai có tham số placement (footer / header / tên khu vực) để biết nút nào ra lead.
        - click_email: khách bấm link mailto.
        - generate_lead: form /contact (method=contact_form) hoặc popup "Notify me" (method=notify_popup)
          gửi thành công → Key event chính.
        Lọc traffic nội bộ: team mở site 1 lần với ?mvn_internal=1 trên mỗi trình duyệt/thiết bị
        → từ đó lượt xem của máy đó gắn traffic_type=internal và bị bộ lọc "Internal Traffic" của GA4 loại.
        Bỏ đánh dấu: mở ?mvn_internal=0. -->
+  <!-- ═══ Loại máy của TEAM khỏi đo lường ═══
+       Mở bất kỳ trang nào với ?team=1 → trình duyệt đó được ghi nhớ (localStorage) là máy team:
+       KHÔNG gửi gì lên GA4 và KHÔNG tải Meta Pixel, ở mọi lần vào sau. ?team=0 → bật đo lại.
+       Mỗi trình duyệt / thiết bị phải làm 1 lần (kể cả điện thoại). Khách thường không bị ảnh hưởng.
+       Phải đứng TRƯỚC gtag config. Khác với ?mvn_internal=1 (vẫn gửi, chỉ gắn nhãn internal). -->
+  <script is:inline>
+    (function () {
+      var team = false, changed = null;
+      try {
+        var params = new URLSearchParams(location.search);
+        var flag = params.get('team');
+        if (flag === '1') { localStorage.setItem('mvn_team', '1'); changed = 'on'; }
+        if (flag === '0') { localStorage.removeItem('mvn_team'); changed = 'off'; }
+        team = localStorage.getItem('mvn_team') === '1';
+        if (flag !== null) {
+          // Xoá ?team khỏi thanh địa chỉ để không lỡ chia sẻ link có cờ này.
+          params.delete('team');
+          var q = params.toString();
+          history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+        }
+      } catch (e) {}
+      window.__mvnTeam = team;
+      if (team) window['ga-disable-G-ZG111JSCT8'] = true;
+      if (changed) {
+        document.addEventListener('DOMContentLoaded', function () {
+          var el = document.createElement('div');
+          el.setAttribute('role', 'status');
+          el.textContent = changed === 'on'
+            ? 'Team mode ON — this browser is no longer counted in GA4 / Meta Pixel.'
+            : 'Team mode OFF — this browser is counted again.';
+          el.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;' +
+            'max-width:calc(100vw - 32px);padding:12px 18px;border-radius:var(--radius-md, 12px);' +
+            'background:var(--color-nordic);color:var(--color-white-nectar);font-size:14px;' +
+            'box-shadow:var(--shadow-md, 0 4px 16px rgba(0,0,0,.2));';
+          document.body.appendChild(el);
+          setTimeout(function () { el.remove(); }, 5000);
+        });
+      }
+    })();
+  </script>
   <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-ZG111JSCT8"></script>
   <script is:inline>
     window.dataLayer = window.dataLayer || [];
@@ -187,6 +229,8 @@ const orgSchema = {
        - Contact: bắn khi khách bấm bất kỳ link WhatsApp (wa.me) nào trên site.
        - Lead: bắn ở contact.astro khi form gửi thành công (xem phần submit). -->
   <script is:inline>
+    // Máy team (?team=1) → không tải Meta Pixel; window.fbq không tồn tại nên mọi lệnh fbq ở nơi khác tự bỏ qua.
+    if (!window.__mvnTeam) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -194,13 +238,26 @@ const orgSchema = {
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '27362455536766974');
     fbq('track', 'PageView');
+    }
     document.addEventListener('click', function (ev) {
       var link = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
       if (!link) return;
       var href = link.getAttribute('href') || '';
       if (href.indexOf('wa.me') !== -1) {
-        if (window.fbq) fbq('track', 'Contact', { content_name: document.title, content_category: 'whatsapp' });
-        if (window.gtag) gtag('event', 'click_whatsapp', { page_title: document.title, page_path: location.pathname });
+        // Tách 2 loại: số WhatsApp bán hàng chính (84961836611) = click_whatsapp (Key event, tính là lead);
+        // số cá nhân của từng thành viên team (thẻ team ở trang chủ / About) = click_whatsapp_team
+        // (KHÔNG phải Key event — có thể là đối tác, ứng viên, người quen).
+        // placement = khu vực trên trang nơi khách bấm, để biết nút nào ra lead.
+        var isSales = href.indexOf('84961836611') !== -1;
+        var placement = link.closest('footer') ? 'footer'
+          : link.closest('header') ? 'header'
+          : (link.closest('[data-wa-placement]') && link.closest('[data-wa-placement]').getAttribute('data-wa-placement'))
+            || (link.closest('section[class]') && link.closest('section[class]').className.split(' ')[0])
+            || 'body';
+        if (isSales && window.fbq) fbq('track', 'Contact', { content_name: document.title, content_category: 'whatsapp' });
+        if (window.gtag) gtag('event', isSales ? 'click_whatsapp' : 'click_whatsapp_team', {
+          page_title: document.title, page_path: location.pathname, placement: placement
+        });
       } else if (href.indexOf('mailto:') === 0) {
         if (window.gtag) gtag('event', 'click_email', { page_title: document.title, page_path: location.pathname });
       }

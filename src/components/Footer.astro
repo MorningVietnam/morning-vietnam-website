@@ -59,6 +59,8 @@ const l = (p: string) => navPath(p, lang);
             <li><a href={l('/explore/faq')}>{t('footer.faq')}</a></li>
             <li><a href={l('/explore/travel-guide')}>{t('footer.travelGuide')}</a></li>
             <li><a href={l('/blog')}>{t('nav.journal')}</a></li>
+            <!-- Link nội bộ tới bài pillar visa Pakistan (cụm SEO Pakistan/UAE). Không có '/' cuối. -->
+            <li><a href={l('/blog/vietnam-visa-for-pakistani-citizens')}>{t('footer.visaPakistan')}</a></li>
           </ul>
         </div>
         <div class="site-footer2__col">

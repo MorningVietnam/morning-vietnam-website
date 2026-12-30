@@ -84,6 +84,7 @@ export const ui = {
     'footer.vietnamFacts': 'Vietnam facts',
     'footer.faq': 'FAQ',
     'footer.travelGuide': 'Travel guide',
+    'footer.visaPakistan': 'Vietnam visa for Pakistani travellers',
 
     'footer.col.help': 'Help',
     'footer.contact': 'Contact',
@@ -164,6 +165,7 @@ export const ui = {
     'footer.vietnamFacts': 'Việt Nam có gì',
     'footer.faq': 'Câu hỏi thường gặp',
     'footer.travelGuide': 'Cẩm nang du lịch',
+    'footer.visaPakistan': 'Visa Việt Nam cho khách Pakistan',
 
     'footer.col.help': 'Hỗ trợ',
     'footer.contact': 'Liên hệ',

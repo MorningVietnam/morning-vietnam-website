@@ -61,6 +61,45 @@
         "type": "string"
       }
     },
+    "topics": {
+      "default": [
+        "plan-your-trip"
+      ],
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "trek-ride",
+          "culture-people",
+          "nature",
+          "plan-your-trip",
+          "behind-the-tour"
+        ]
+      }
+    },
+    "places": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "audience": {
+      "default": "all",
+      "type": "string",
+      "enum": [
+        "all",
+        "pakistan-gulf"
+      ]
+    },
+    "relatedTours": {
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "faqs": {
       "type": "array",
       "items": {
